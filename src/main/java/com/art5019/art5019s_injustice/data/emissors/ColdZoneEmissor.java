@@ -21,14 +21,14 @@ import java.util.UUID;
 public class ColdZoneEmissor extends Emissor implements RangedEmissor {
     private int radius;
     public static final MapCodec<ColdZoneEmissor> COLD_ZONE = RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                    Codec.LONG.fieldOf("expiryTick").forGetter(ColdZoneEmissor::getExpiryTick),
-                    Codec.DOUBLE.fieldOf("posX").forGetter(ColdZoneEmissor::getPosX),
-                    Codec.DOUBLE.fieldOf("posY").forGetter(ColdZoneEmissor::getPosY),
-                    Codec.DOUBLE.fieldOf("posZ").forGetter(ColdZoneEmissor::getPosZ),
-                    Codec.STRING.fieldOf("uuid").forGetter(ColdZoneEmissor::getUuid),
-                    Codec.INT.fieldOf("radius").forGetter(ColdZoneEmissor::getRadius)
-            ).apply(instance, ColdZoneEmissor::new)
+        instance.group(
+            Codec.LONG.fieldOf("expiryTick").forGetter(ColdZoneEmissor::getExpiryTick),
+            Codec.DOUBLE.fieldOf("posX").forGetter(ColdZoneEmissor::getPosX),
+            Codec.DOUBLE.fieldOf("posY").forGetter(ColdZoneEmissor::getPosY),
+            Codec.DOUBLE.fieldOf("posZ").forGetter(ColdZoneEmissor::getPosZ),
+            Codec.STRING.fieldOf("uuid").forGetter(ColdZoneEmissor::getUuid),
+            Codec.INT.fieldOf("radius").forGetter(ColdZoneEmissor::getRadius)
+        ).apply(instance, ColdZoneEmissor::new)
     );
 
     public static final StreamCodec<FriendlyByteBuf, ColdZoneEmissor> COLD_ZONE_STREAM = StreamCodec.composite(

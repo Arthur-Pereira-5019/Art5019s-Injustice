@@ -1,9 +1,6 @@
 package com.art5019.art5019s_injustice.registries;
 
-import com.art5019.art5019s_injustice.data.emissors.ColdZoneEmissor;
-import com.art5019.art5019s_injustice.data.emissors.Emissor;
-import com.art5019.art5019s_injustice.data.emissors.TornadoEmissor;
-import com.art5019.art5019s_injustice.data.emissors.MistEmissor;
+import com.art5019.art5019s_injustice.data.emissors.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -42,6 +39,9 @@ public class Registries {
     public static final Supplier<MapCodec<? extends Emissor>> COLD_ZONE =
             EMISSORS_DISPATCH.register("cold_zone", () -> ColdZoneEmissor.COLD_ZONE);
 
+    public static final Supplier<MapCodec<? extends Emissor>> ACID_RAIN =
+            EMISSORS_DISPATCH.register("acid_rain", () -> AcidRainEmissor.ACID_RAIN);
+
     public static final ResourceKey<Registry<StreamCodec<? super RegistryFriendlyByteBuf, ? extends Emissor>>> EMISSOR_STREAM_REGISTRY_KEY =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(MODID, "emissor_stream"));
 
@@ -59,6 +59,9 @@ public class Registries {
 
     public static final Supplier<StreamCodec<? super RegistryFriendlyByteBuf, ? extends Emissor>> COLD_ZONE_STREAM =
             EMISSOR_STREAM_DISPATCH.register("cold_zone", () -> ColdZoneEmissor.COLD_ZONE_STREAM);
+    
+    public static final Supplier<StreamCodec<? super RegistryFriendlyByteBuf, ? extends Emissor>> ACID_RAIN_STREAM =
+            EMISSOR_STREAM_DISPATCH.register("acid_rain", () -> AcidRainEmissor.ACID_RAIN_STREAM);
 
 
     @SubscribeEvent

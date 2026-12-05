@@ -18,6 +18,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -130,11 +133,26 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         this.tornadoStrength = tornadoStrength;
     }
 
+    private boolean specialInteraction(Entity livingEntity, double relativeForce) {
+        if(livingEntity instanceof Breeze) {
+            return false;
+        }
+        if(livingEntity instanceof Blaze blaze) {
+            blaze.hurtServer((ServerLevel) livingEntity.level(), damageSource, (float) (relativeForce*2));
+            return false;
+        }
+        //if(livingEntity)
+        return true;
+    }
+
     public void applyMovement(Entity e, ServerLevel serverLevel) {
         Vec3 a = e.getPosition(0f);
         Vec3 b = this.getVec3();
         double distance = GeoHelper.horizontalDistance(a, b)+0.1;
         double relativeForce = Math.max((basicForce- distance/2)/40, 0.0);
+
+        specialInteraction(e, relativeForce);
+
         double rotationSpeed = relativeForce*0.4;
         double dx = GeoHelper.dx(a,b);
         double dz = GeoHelper.dz(a,b);

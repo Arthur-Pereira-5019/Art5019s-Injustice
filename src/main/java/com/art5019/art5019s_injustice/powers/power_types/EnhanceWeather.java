@@ -9,6 +9,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.PotentSulfurBlock;
 import net.minecraft.world.phys.Vec3;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
@@ -49,7 +51,12 @@ public class EnhanceWeather extends PowerType{
             }
             BlockPos hit = new BlockPos((int) collision.x, (int) collision.y, (int) collision.z);
 
-            return EmissorHelper.enhanceNearestEmissor(serverLevel, hit, this.getRadius(), searchFor, 1) ? this.getDefaultCooldownTicks() : 80;
+            if(EmissorHelper.enhanceNearestEmissor(serverLevel, hit, this.getRadius(), searchFor, 1)) {
+                return this.getDefaultCooldownTicks();
+            }
+            if(GeoHelper.findBlockInRadius(hit, serverLevel, 4, Blocks.POTENT_SULFUR)) {
+                EmissorHelper.appendAcidRain(serverLevel, hit.offset(0,8,0), 400, 2);
+            }
         }
         return 0;
     }

@@ -73,6 +73,12 @@ public class EmissorHelper {
         );
     }
 
+    public static void appendAcidRain(ServerLevel serverLevel, BlockPos blockPos, int acidRainDuration, int acidRainStrength) {
+        appendEmissor(serverLevel,
+             new AcidRainEmissor(expiryTick(acidRainDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), acidRainStrength)
+        );
+    }
+
 
     public static boolean revokeEmissors(ServerLevel serverLevel, BlockPos blockPos, int radius, Class<? extends Emissor> type) {
         ArrayList<Emissor> emissors = new ArrayList<>(serverLevel.getData(EMISSORS_ATTACHMENT));

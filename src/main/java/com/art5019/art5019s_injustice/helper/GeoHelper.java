@@ -6,6 +6,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec2;
@@ -18,6 +19,30 @@ import static net.minecraft.core.particles.ParticleTypes.CLOUD;
 
 public class GeoHelper {
     private static final Random random = new Random();
+
+    public static boolean findBlockInRadius(BlockPos center, ServerLevel serverLevel, int radius, Block block) {
+        BlockPos startingPoint = center.offset(-radius, -radius, -radius);
+        if(serverLevel.getBlockState(center).is(block)) {
+            return true;
+        }
+
+        for(int i = 0; i < 2*radius+1; i++) {
+            startingPoint.offset(i,0,0);
+
+            for(int j = 0; j < 2*radius+1; j++) {
+                startingPoint.offset(0,j,0);
+                for(int k = 0; k < 2*radius+1; k++) {
+                    startingPoint.offset(0,0,k);
+                    if(serverLevel.getBlockState(center).is(block)) {
+                        return true;
+                    }
+                }
+                startingPoint.offset(0,0,-(2*radius+1));
+            }
+            startingPoint.offset(0,-(2*radius+1),0);
+        }
+        return false;
+    }
 
     public static Vec2 getComponentsDeg(double rotationDegrees) {
         double rad = Math.toRadians(rotationDegrees);

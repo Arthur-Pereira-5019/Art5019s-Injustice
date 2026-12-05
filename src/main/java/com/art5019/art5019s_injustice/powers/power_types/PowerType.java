@@ -43,4 +43,8 @@ public abstract class PowerType {
 
     public abstract PowerTypeBooster getBooster();
 
+    public boolean isPassive() {
+        return false;
+    }
+
 }

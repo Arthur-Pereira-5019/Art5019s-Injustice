@@ -85,17 +85,16 @@ public class SuperpowerService {
             return;
         }
         List<Power> powers = superpower.getAvailablePowers(serverPlayer);
-        System.out.println(powers.get(0));
-        for (int i = 0; i < powers.size(); i++) {
-            Power currentPower = powers.get(i);
+        for (Power currentPower : powers) {
             int currentPowerId = currentPower.getId();
             boolean exists = false;
-            for (int j = 0; j < clientPowers.size(); j++) {
-                if(clientPowers.get(j).powerId() == currentPowerId) {
+            for (ClientPower clientPower : clientPowers) {
+                if (clientPower.powerId() == currentPowerId) {
                     exists = true;
+                    break;
                 }
             }
-            if(!exists) {
+            if (!exists) {
                 clientPowers.add(new ClientPower(superpower.getSuperpowerId(), currentPowerId, 0, 0));
             }
         }

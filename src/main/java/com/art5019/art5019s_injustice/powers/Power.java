@@ -81,4 +81,8 @@ public class Power {
     public Power getSecondaryPower() {
         return secondaryPower;
     }
+
+    public boolean isPassive() {
+        return powerType.isPassive();
+    }
 }

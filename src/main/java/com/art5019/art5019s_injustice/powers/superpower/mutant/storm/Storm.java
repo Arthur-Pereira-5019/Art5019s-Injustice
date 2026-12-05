@@ -86,12 +86,30 @@ public class Storm extends Superpower {
                 800,
                 null,
                 7);
+        Power summonAcidRain = new Power(null,
+                null,
+                new EnhanceWeather(32, 200, Emissor.class),
+                null,
+                null,
+                800,
+                null,
+                7);
+        Power windWithstand = new Power(null,
+                null,
+                new WindWithstanding(3),
+                null,
+                null,
+                800,
+                null,
+                7);
         powers.add(summonTornado);
         powers.add(summonLightning);
         powers.add(summonMist);
         powers.add(addWeather);
         powers.add(addColdZone);
         powers.add(evolveWeather);
+        powers.add(summonAcidRain);
+        powers.add(windWithstand);
         super(powers, 1, TextDecoration.PURPLE, "storm", 2);
     }
 
