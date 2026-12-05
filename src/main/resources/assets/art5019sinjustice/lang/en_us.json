@@ -51,5 +51,8 @@
   "art5019sinjustice.skill.intelligence": "Intelligence",
   "art5019sinjustice.skill.toast.title": "You've earned new skills!",
   "art5019sinjustice.item.skill_book.skilled_enough": "I'm skilled enough for this book",
-  "art5019sinjustice.skill.gain_xp.toast.title": "You're learning!"
+  "art5019sinjustice.skill.gain_xp.toast.title": "You're learning!",
+
+  "death.attack.art5019sinjustice.air_pressure" : "%1$s couldn't handle the air pressure.",
+  "death.attack.art5019sinjustice.acid" : "%1$s was dissolved in acid."
 }

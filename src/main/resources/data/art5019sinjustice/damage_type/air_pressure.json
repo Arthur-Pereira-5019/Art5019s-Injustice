@@ -1,0 +1,7 @@
+{
+  "message_id": "art5019sinjustice.air_pressure",
+  "scaling": "always",
+  "exhaustion": 0.1,
+  "effects": "freezing",
+  "death_message_type": "default"
+}

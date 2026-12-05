@@ -1,5 +1,6 @@
 package com.art5019.art5019s_injustice.data.emissors;
 
+import com.art5019.art5019s_injustice.data.damage.ModDamageTypes;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorUpdatedStateEvent;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
@@ -9,6 +10,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -16,6 +18,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,7 +31,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.util.List;
 import java.util.UUID;
 
+import static net.minecraft.core.particles.ParticleTypes.BLOCK;
 import static net.minecraft.core.particles.ParticleTypes.CLOUD;
+import static net.minecraft.sounds.SoundEvents.*;
 import static net.minecraft.world.damagesource.DamageTypes.GENERIC;
 
 public class TornadoEmissor extends Emissor implements Mergeable {
@@ -36,7 +41,6 @@ public class TornadoEmissor extends Emissor implements Mergeable {
     private double basicForce;
     private float xComponent;
     private float zComponent;
-    private DamageSource damageSource;
 
     public static final MapCodec<TornadoEmissor> TORNADO = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
@@ -93,22 +97,34 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         double x = this.getPosX();
         double y = this.getPosY();
         double z = this.getPosZ();
-        damageSource = new DamageSource(serverLevel.holderLookup(Registries.DAMAGE_TYPE).getOrThrow(GENERIC));
         int si = 0;
+
+        //Look-and-Feel and block breaking
         for (int i = 0; i < tornadoStrength; i++) {
             serverLevel.sendParticles(CLOUD, true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) tornadoStrength * 2, this.getBlockPos().offset(0, (int) tornadoStrength, 0));
             if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength / 3) {
+                serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
                 serverLevel.destroyBlock(tryToBreak, true);
             }
             si += i;
         }
+        if(serverLevel.getGameTime() % 16 == 0) {
+            if(serverLevel.getGameTime() % 32 == 0) {
+                serverLevel.playSound(null, x, y, z, BREEZE_IDLE_AIR, SoundSource.WEATHER, 3 + 2 * tornadoStrength, 0);
+            }
+            serverLevel.playSound(null, x,y,z, BAT_TAKEOFF, SoundSource.WEATHER, 3+2*tornadoStrength,0);
+        }
+
+        //Entity-handling
         for (Entity e : entities) {
             applyMovement(e, serverLevel);
             if (e instanceof ServerPlayer serverPlayer) {
                 serverPlayer.hurtMarked = true;
             }
         }
+
+        //Self move
         Vec3 nextMove = GeoHelper.randomHCoordinates(0.1F, getVec3());
         nextMove = nextMove.add(xComponent / 20, 0, zComponent / 20);
         for (int i = (int) basicForce; i > -basicForce; i--) {
@@ -138,7 +154,7 @@ public class TornadoEmissor extends Emissor implements Mergeable {
             return false;
         }
         if(livingEntity instanceof Blaze blaze) {
-            blaze.hurtServer((ServerLevel) livingEntity.level(), damageSource, (float) (relativeForce*2));
+            blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getTornadoDamage(), (float) (relativeForce*2));
             return false;
         }
         //if(livingEntity)
@@ -161,7 +177,7 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         Vec3 vecna = new Vec3(deltaMovementX, relativeForce,deltaMovementZ);
         e.addDeltaMovement(vecna);
         if(serverLevel.getRandom().nextFloat() < 0.1) {
-            e.hurtServer(serverLevel, damageSource, (float) (relativeForce*20));
+            e.hurtServer(serverLevel, ModDamageTypes.getTornadoDamage(), (float) (relativeForce*20));
         }
     }
 
