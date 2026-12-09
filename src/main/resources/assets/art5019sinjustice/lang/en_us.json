@@ -53,6 +53,15 @@
   "art5019sinjustice.item.skill_book.skilled_enough": "I'm skilled enough for this book",
   "art5019sinjustice.skill.gain_xp.toast.title": "You're learning!",
 
+  "art5019sinjustice.powers.on_cooldown" : " is on cooldown for %1$s seconds.",
+
+  "art5019sinjustice.powertype.summon_tornado.name" : "Summon Tornado",
+  "art5019sinjustice.powertype.summon_lightning.name" : "Summon Lightning",
+  "art5019sinjustice.powertype.summon_mist.name" : "Summon Mist",
+  "art5019sinjustice.powertype.weather_shifting.name" : "Weather Shifting",
+  "art5019sinjustice.powertype.summon_cold_zone.name" : "Summon Cold Zone",
+  "art5019sinjustice.powertype.enhance_weather.name" : "Enhance Weather",
+
   "death.attack.art5019sinjustice.air_pressure" : "%1$s couldn't handle the air pressure.",
   "death.attack.art5019sinjustice.acid" : "%1$s was dissolved in acid."
 }

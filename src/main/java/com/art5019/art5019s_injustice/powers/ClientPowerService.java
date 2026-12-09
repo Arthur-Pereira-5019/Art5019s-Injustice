@@ -24,8 +24,8 @@ public class ClientPowerService {
 
         ClientPower targetedPower = powers.get((key + shift) % powers.size());
         if(secondary) {
+            Power actualPower = superpower.getPowerById(targetedPower.powerId());
             if(targetedPower.secondaryCooldown() == 0) {
-                Power actualPower = superpower.getPowerById(targetedPower.powerId());
                 if(actualPower.canUse(serverPlayer)) {
                     int cooldown = actualPower.use(serverPlayer,true);
                     if(cooldown > 0) {
@@ -35,10 +35,12 @@ public class ClientPowerService {
                         powers.add(pos, updatedCooldown);
                     }
                 }
+            } else {
+                serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
             }
         } else {
+            Power actualPower = superpower.getPowerById(targetedPower.powerId());
             if(targetedPower.cooldown() == 0) {
-                Power actualPower = superpower.getPowerById(targetedPower.powerId());
                 if(actualPower.canUse(serverPlayer)) {
                     int cooldown = actualPower.use(serverPlayer,false);
                     if(cooldown > 0) {
@@ -48,6 +50,8 @@ public class ClientPowerService {
                         powers.add(pos, updatedCooldown);
                     }
                 }
+            } else {
+                serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
             }
         }
 

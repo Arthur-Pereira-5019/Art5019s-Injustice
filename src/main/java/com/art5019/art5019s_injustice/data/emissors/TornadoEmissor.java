@@ -31,8 +31,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import java.util.List;
 import java.util.UUID;
 
-import static net.minecraft.core.particles.ParticleTypes.BLOCK;
-import static net.minecraft.core.particles.ParticleTypes.CLOUD;
+import static net.minecraft.core.particles.ParticleTypes.*;
 import static net.minecraft.sounds.SoundEvents.*;
 import static net.minecraft.world.damagesource.DamageTypes.GENERIC;
 
@@ -93,17 +92,22 @@ public class TornadoEmissor extends Emissor implements Mergeable {
 
     @Override
     public void handle(ServerLevel serverLevel) {
-        List<Entity> entities = GeoHelper.getEntitiesAt(this.getBlockPos().offset(0, (int) basicForce, 0), basicForce * 2, basicForce * 1.2, serverLevel);
         double x = this.getPosX();
         double y = this.getPosY();
         double z = this.getPosZ();
         int si = 0;
+        int vRadius = (int) (4*(tornadoStrength-1))/2;
+        BlockPos middle = this.getBlockPos().offset(0,vRadius,0);
+        BlockPos top = this.getBlockPos().offset(0,vRadius*2,0);
+        List<Entity> entities = GeoHelper.getEntitiesAt(top, basicForce * 2, (vRadius+3)*2, serverLevel);
+
+        serverLevel.sendParticles(ANGRY_VILLAGER, true, true, x, y + vRadius, z, 30, 0, 0, 0, 0);
 
         //Look-and-Feel and block breaking
         for (int i = 0; i < tornadoStrength; i++) {
-            serverLevel.sendParticles(CLOUD, true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-            BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) tornadoStrength * 2, this.getBlockPos().offset(0, (int) tornadoStrength, 0));
-            if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength / 3) {
+            serverLevel.sendParticles(CLOUD, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+            BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) (vRadius+tornadoStrength), middle);
+            if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength) {
                 serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
                 serverLevel.destroyBlock(tryToBreak, true);
             }
@@ -149,16 +153,19 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         this.tornadoStrength = tornadoStrength;
     }
 
+    /**
+     * @return true if it shouldn't be further affected by the tornado.
+     */
     private boolean specialInteraction(Entity livingEntity, double relativeForce) {
         if(livingEntity instanceof Breeze) {
-            return false;
+            return true;
         }
         if(livingEntity instanceof Blaze blaze) {
             blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getTornadoDamage(), (float) (relativeForce*2));
-            return false;
+            return true;
         }
         //if(livingEntity)
-        return true;
+        return false;
     }
 
     public void applyMovement(Entity e, ServerLevel serverLevel) {
@@ -167,7 +174,9 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         double distance = GeoHelper.horizontalDistance(a, b)+0.1;
         double relativeForce = Math.max((basicForce- distance/2)/40, 0.0);
 
-        specialInteraction(e, relativeForce);
+        if(specialInteraction(e, relativeForce)) {
+            return;
+        }
 
         double rotationSpeed = relativeForce*0.4;
         double dx = GeoHelper.dx(a,b);
