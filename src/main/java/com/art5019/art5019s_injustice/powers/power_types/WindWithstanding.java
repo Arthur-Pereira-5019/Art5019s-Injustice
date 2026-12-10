@@ -1,5 +1,7 @@
 package com.art5019.art5019s_injustice.powers.power_types;
 
+import com.art5019.art5019s_injustice.powers.CooldownAnswer;
+import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,18 +15,17 @@ public class WindWithstanding extends PowerType{
         this.intensity = intensity;
         super("art5019sinjustice.powertype.summon_mist.name",
                 Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_mist.description",
-                0);
+                "art5019sinjustice.powertype.summon_mist.description");
     }
 
-    public WindWithstanding(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int defaultCooldownTicks, int intensity) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription, defaultCooldownTicks);
+    public WindWithstanding(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int intensity) {
+        super(defaultTranslatable, defaultIconSource, defaultDescription);
         this.intensity = intensity;
     }
 
     @Override
-    public int use(ServerPlayer serverPlayer) {
-        return this.getDefaultCooldownTicks();
+    public CooldownAnswer use(ServerPlayer serverPlayer) {
+        return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
     }
 
     @Override

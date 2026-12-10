@@ -4,6 +4,8 @@ import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.data.emissors.TornadoEmissor;
 import com.art5019.art5019s_injustice.helper.EmissorHelper;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
+import com.art5019.art5019s_injustice.powers.CooldownAnswer;
+import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import net.minecraft.core.BlockPos;
@@ -16,8 +18,8 @@ public class RevokeEmissor extends PowerType{
     private int searchRadius;
     private int radius;
     private final Class<? extends Emissor> searchFor;
-    public RevokeEmissor(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int defaultCooldownTicks, int searchRadius, int radius, Class<? extends Emissor> searchFor) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription, defaultCooldownTicks);
+    public RevokeEmissor(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int searchRadius, int radius, Class<? extends Emissor> searchFor) {
+        super(defaultTranslatable, defaultIconSource, defaultDescription);
         this.searchRadius = searchRadius;
         this.radius = radius;
         this.searchFor = searchFor;
@@ -32,17 +34,18 @@ public class RevokeEmissor extends PowerType{
     }
 
     @Override
-    public int use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             Vec3 collision = GeoHelper.rayCastTillHit(this.getSearchRadius(), 0.5F, serverPlayer, serverLevel);
             if(collision == null) {
-                return 0;
+                return new CooldownAnswer(0, CooldownType.USE_THIS);
             }
             BlockPos hit = new BlockPos((int) collision.x, (int) collision.y, (int) collision.z);
 
-            return EmissorHelper.revokeEmissors(serverLevel, hit, this.getRadius(), searchFor) ? this.getDefaultCooldownTicks() : 80;
+            return EmissorHelper.revokeEmissors(serverLevel, hit, this.getRadius(), searchFor) ? new CooldownAnswer(0,CooldownType.USE_WRAPPER) : new CooldownAnswer(90, CooldownType.USE_THIS);
+
         }
-        return 0;
+        return new CooldownAnswer(0, CooldownType.USE_THIS);
     }
 
     @Override

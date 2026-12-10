@@ -163,17 +163,28 @@ public class GeoHelper {
     public static Vec3 rayCastTillHit(int distance, float precision, Entity entity, ServerLevel serverLevel) {
         double scaling = 0;
         int iterations = (int) Math.ceil(distance/precision);
+        int repeating = 0;
+        BlockPos lastPos = null;
         for(int i = 0; i < iterations; i++) {
             BlockHitResult result = serverLevel.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(scaling)), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, entity));
             BlockPos resultPos = result.getBlockPos();
-            double x = resultPos.getX();
-            double y = resultPos.getY();
-            double z = resultPos.getZ();
-            if(!serverLevel.getBlockState(new BlockPos((int) x, (int) y, (int) z)).canBeReplaced()) {
-                return new Vec3(x, y, z);
+            if(resultPos.equals(lastPos)) {
+                repeating += 1;
             } else {
-                scaling+=precision;
+                repeating = 0;
             }
+            /*Due to a less than one precision resulting on multiple double values being shortened to the
+            same integer value, for it to be a real repetition, the number of iterations on the same
+            block position must be greater than the reciprocal of the precision, added an extra safety
+            iteration.*/
+            if(repeating >= (1/precision) + 1) {
+                double x = resultPos.getX();
+                double y = resultPos.getY();
+                double z = resultPos.getZ();
+                return new Vec3(x, y, z);
+            }
+            scaling+=precision;
+            lastPos = resultPos;
         }
         return null;
     }

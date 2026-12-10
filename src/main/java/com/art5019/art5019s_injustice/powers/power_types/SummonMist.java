@@ -2,6 +2,8 @@ package com.art5019.art5019s_injustice.powers.power_types;
 
 import com.art5019.art5019s_injustice.helper.EmissorHelper;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
+import com.art5019.art5019s_injustice.powers.CooldownAnswer;
+import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import net.minecraft.core.BlockPos;
@@ -21,27 +23,26 @@ public class SummonMist extends PowerType {
         this.mistRange = mistRange;
         super("art5019sinjustice.powertype.summon_mist.name",
                 Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_mist.description",
-                4800);
+                "art5019sinjustice.powertype.summon_mist.description");
     }
 
-    public SummonMist(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int defaultCooldownTicks, int mistDuration) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription, defaultCooldownTicks);
+    public SummonMist(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int mistDuration) {
+        super(defaultTranslatable, defaultIconSource, defaultDescription);
         this.mistDuration = mistDuration;
     }
 
     @Override
-    public int use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             Vec3 collision = GeoHelper.rayCastTillHit(300, 0.5F, serverPlayer, serverLevel);
             if(collision == null) {
-                return 0;
+                return new CooldownAnswer(0, CooldownType.USE_THIS);
             }
             BlockPos hit = new BlockPos((int) collision.x, (int) collision.y, (int) collision.z);
             EmissorHelper.appendMist(serverLevel, hit, mistDuration, mistRange, true);
-            return getDefaultCooldownTicks();
+            return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
         }
-        return 0;
+        return new CooldownAnswer(0, CooldownType.USE_THIS);
     }
 
     @Override

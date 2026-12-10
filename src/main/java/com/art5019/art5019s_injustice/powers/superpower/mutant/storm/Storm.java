@@ -24,7 +24,7 @@ public class Storm extends Superpower {
                 1);
         Power summonTornado = new Power(null,
                 revokeTornado,
-                new SummonTornado(500, 3F),
+                new SummonTornado(500, 3F, new StormTornadoBooster()),
                 null,
                 null,
                 6000,

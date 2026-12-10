@@ -13,7 +13,7 @@ public class Power {
     private final PowerType powerType;
     private final String translatable;
     private final String description;
-    private final int defaultCooldown;
+    private final Integer defaultCooldown;
     private final Identifier iconSource;
     private final Power secondaryPower;
     private final List<Condition> conditions;
@@ -54,11 +54,13 @@ public class Power {
 
     public int use(ServerPlayer serverPlayer, boolean secondary) {
         if(secondary && secondaryPower != null) {
-            secondaryPower.use(serverPlayer, false);
-        } else {
-            powerType.use(serverPlayer);
+            return secondaryPower.use(serverPlayer, false);
         }
-        return Math.max(0, defaultCooldown - powerType.getBooster().cooldownReducer(serverPlayer));
+        CooldownAnswer answer = powerType.use(serverPlayer);
+        if(answer.cooldownType() == CooldownType.USE_WRAPPER) {
+            return Math.max(0, defaultCooldown - powerType.getBooster().cooldownReducer(serverPlayer));
+        }
+        return answer.cooldown();
     }
 
     public boolean canUse(ServerPlayer serverPlayer) {

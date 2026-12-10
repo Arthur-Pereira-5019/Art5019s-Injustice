@@ -1,6 +1,8 @@
 package com.art5019.art5019s_injustice.powers.power_types;
 
 import com.art5019.art5019s_injustice.helper.GeoHelper;
+import com.art5019.art5019s_injustice.powers.CooldownAnswer;
+import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import com.art5019.art5019s_injustice.powers.booster.SummonLightningBooster;
@@ -23,8 +25,8 @@ public class SummonLightning extends PowerType{
     private SummonLightningBooster summonLightningBooster;
 
 
-    public SummonLightning(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int defaultCooldownTicks, int radius, int lightningPower, @Nullable SummonLightningBooster summonLightningBooster) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription, defaultCooldownTicks);
+    public SummonLightning(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int radius, int lightningPower, @Nullable SummonLightningBooster summonLightningBooster) {
+        super(defaultTranslatable, defaultIconSource, defaultDescription);
         this.radius = radius;
         this.lightningPower = lightningPower;
         this.summonLightningBooster = summonLightningBooster;
@@ -36,12 +38,11 @@ public class SummonLightning extends PowerType{
         this.summonLightningBooster = summonLightningBooster;
         super("art5019sinjustice.powertype.summon_lightning.name",
                 Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_lightning.description",
-                6000);
+                "art5019sinjustice.powertype.summon_lightning.description");
     }
 
     @Override
-    public int use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             int radiusBoost = 0;
             int powerBoost = 0;
@@ -52,7 +53,7 @@ public class SummonLightning extends PowerType{
             LightningBolt lightningBolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
             Vec3 collision = GeoHelper.rayCastTillHit(radius+radiusBoost, 0.5F, serverPlayer, serverLevel);
             if(collision == null) {
-                return 0;
+                return new CooldownAnswer(0, CooldownType.USE_THIS);
             }
             double x = collision.x;
             double y = collision.y;
@@ -61,12 +62,12 @@ public class SummonLightning extends PowerType{
                 serverLevel.explode(null, x, y, z, lightningPower+powerBoost, true, Level.ExplosionInteraction.MOB);
                 serverLevel.addFreshEntity(lightningBolt);
                 lightningBolt.snapTo(x, y, z, serverLevel.getRandom().nextFloat() * 360.0F, 0.0F);
-                return getDefaultCooldownTicks();
+                return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
             } else {
-                return 0;
+                return new CooldownAnswer(0, CooldownType.USE_THIS);
             }
         }
-        return 0;
+        return new CooldownAnswer(0, CooldownType.USE_THIS);
     }
 
     @Override
