@@ -67,7 +67,9 @@ public class MistEmissor extends Emissor {
 
     @Override
     public void handle(ServerLevel serverLevel) {
+        if(visualEmissor) {
         serverLevel.sendParticles(CLOUD, false, true, getPosX(), getPosY(), getPosZ(), 16, 4, 4, 4, 0.1);
+        }
         if(serverLevel.getRandom().nextFloat() < 0.03) {
             List<Entity> entities = GeoHelper.getEntitiesAt(this.getBlockPos(), mistRange, serverLevel);
             for (Entity entity : entities) {

@@ -184,6 +184,7 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         double deltaMovementX = -relativeForce*(dx/ distance)+rotationSpeed*(dz/ distance);
         double deltaMovementZ = -relativeForce*(dz/ distance)-rotationSpeed*(dx/ distance);
         Vec3 vecna = new Vec3(deltaMovementX, relativeForce,deltaMovementZ);
+        System.out.println(deltaMovementX);
         e.addDeltaMovement(vecna);
         if(serverLevel.getRandom().nextFloat() < 0.1) {
             e.hurtServer(serverLevel, ModDamageTypes.getTornadoDamage(), (float) (relativeForce*20));
