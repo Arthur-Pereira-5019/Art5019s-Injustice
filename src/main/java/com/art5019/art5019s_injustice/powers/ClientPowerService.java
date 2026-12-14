@@ -36,7 +36,7 @@ public class ClientPowerService {
                     }
                 }
             } else {
-                serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
+                serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getSecondaryPower().getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
             }
         } else {
             Power actualPower = superpower.getPowerById(targetedPower.powerId());

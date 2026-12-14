@@ -15,11 +15,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import static net.minecraft.core.particles.ParticleTypes.*;
+
 public class ColdZoneEmissor extends Emissor implements RangedEmissor {
     private int radius;
+    private List<Entity> entities = new ArrayList<>();
     public static final MapCodec<ColdZoneEmissor> COLD_ZONE = RecordCodecBuilder.mapCodec(instance ->
         instance.group(
             Codec.LONG.fieldOf("expiryTick").forGetter(ColdZoneEmissor::getExpiryTick),
@@ -85,16 +89,15 @@ public class ColdZoneEmissor extends Emissor implements RangedEmissor {
         if(r < 0.1) {
             BlockPos toFreeze = GeoHelper.randomCoordinates(radius, radius ,this.getBlockPos());
             FreezingHelper.freezeBlock(serverLevel, toFreeze);
-            List<Entity> entities = GeoHelper.getEntitiesAt(this.getBlockPos(), radius, serverLevel);
-            for (Entity entity : entities) {
-                if(entity instanceof LivingEntity livingEntity) {
-                    if(livingEntity.isInWater()) {
-                        livingEntity.setTicksFrozen(livingEntity.getTicksFrozen() + 20);
-                    }
-                    livingEntity.extinguishFire();
-                }
-
+            entities = GeoHelper.getEntitiesAt(this.getBlockPos(), radius, serverLevel);
+        }
+        serverLevel.sendParticles(SNOWFLAKE, true, true, getPosX(), getPosY(), getPosZ(), radius, radius, radius, radius, 0);
+        for (Entity entity : entities) {
+            if(entity instanceof LivingEntity livingEntity) {
+                livingEntity.setTicksFrozen(Math.min(livingEntity.getTicksRequiredToFreeze()*2, livingEntity.getTicksFrozen() + (livingEntity.isInWater() ? 6 : 3)));
+                livingEntity.extinguishFire();
             }
+
         }
     }
 

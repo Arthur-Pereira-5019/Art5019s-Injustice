@@ -53,7 +53,7 @@ public class Storm extends Superpower {
                 null,
                 6000,
                 null,
-                3);
+                4);
         Power reduceWeather = new Power(null,
                 null,
                 new WeatherShifting(-1),
@@ -61,7 +61,7 @@ public class Storm extends Superpower {
                 null,
                 3600,
                 null,
-                4);
+                5);
         Power addWeather = new Power(null,
                 reduceWeather,
                 new WeatherShifting(1),
@@ -69,31 +69,32 @@ public class Storm extends Superpower {
                 null,
                 3600,
                 null,
-                5);
+                6);
+        Power revokeColdZone = new Power(null, null, new RevokeColdZone(1800,64), null, null, 2400, null, 7);
         Power addColdZone = new Power(null,
-                null,
+                revokeColdZone,
                 new SummonColdZone(1800, 32),
                 null,
                 null,
                 3600,
                 null,
-                6);
+                8);
+        Power devolveWeather = new Power(null,
+                null,
+                new DevolveWeather(32, 200, Emissor.class),
+                null,
+                null,
+                800,
+                null,
+                9);
         Power evolveWeather = new Power(null,
-                null,
+                devolveWeather,
                 new EnhanceWeather(32, 200, Emissor.class),
                 null,
                 null,
                 800,
                 null,
-                7);
-        Power summonAcidRain = new Power(null,
-                null,
-                new EnhanceWeather(32, 200, Emissor.class),
-                null,
-                null,
-                800,
-                null,
-                7);
+                10);
         Power windWithstand = new Power(null,
                 null,
                 new WindWithstanding(3),
@@ -101,15 +102,14 @@ public class Storm extends Superpower {
                 null,
                 800,
                 null,
-                7);
+                12);
         powers.add(summonTornado);
         powers.add(summonLightning);
         powers.add(summonMist);
         powers.add(addWeather);
         powers.add(addColdZone);
         powers.add(evolveWeather);
-        powers.add(summonAcidRain);
-        powers.add(windWithstand);
+        //powers.add(windWithstand);
         super(powers, 1, TextDecoration.PURPLE, "storm", 2);
     }
 

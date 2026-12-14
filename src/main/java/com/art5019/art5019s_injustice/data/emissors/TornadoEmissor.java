@@ -101,11 +101,11 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         BlockPos top = this.getBlockPos().offset(0,vRadius*2,0);
         List<Entity> entities = GeoHelper.getEntitiesAt(top, basicForce * 2, (vRadius+3)*2, serverLevel);
 
-        serverLevel.sendParticles(ANGRY_VILLAGER, true, true, x, y + vRadius, z, 30, 0, 0, 0, 0);
-
         //Look-and-Feel and block breaking
         for (int i = 0; i < tornadoStrength; i++) {
             serverLevel.sendParticles(CLOUD, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+            serverLevel.sendParticles(SMOKE, true, false, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+            serverLevel.sendParticles(LARGE_SMOKE, false, false, x, y + 3 * i + si, z, 1 + i, 0.1 + i * 0.6, 0.1 + i, 0.1 + i * 0.6, (double) i / 20);
             BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) (vRadius+tornadoStrength), middle);
             if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength) {
                 serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);

@@ -93,8 +93,17 @@ public class EmissorHelper {
         if(updated == null) {
             return false;
         }
-        System.out.println("not null");
         updated.evolve(factor, serverLevel);
+        NeoForge.EVENT_BUS.post(new EmissorUpdatedStateEvent(updated, serverLevel));
+        return true;
+    }
+
+    public static boolean reduceNearestEmissor(ServerLevel serverLevel, BlockPos blockPos, int radius, Class<? extends Emissor> type, int factor) {
+        Emissor updated = nearestEmissor(serverLevel, blockPos, radius, type);
+        if(updated == null) {
+            return false;
+        }
+        updated.devolve(factor, serverLevel);
         NeoForge.EVENT_BUS.post(new EmissorUpdatedStateEvent(updated, serverLevel));
         return true;
     }

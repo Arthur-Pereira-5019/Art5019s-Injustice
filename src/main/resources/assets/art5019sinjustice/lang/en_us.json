@@ -61,6 +61,11 @@
   "art5019sinjustice.powertype.weather_shifting.name" : "Weather Shifting",
   "art5019sinjustice.powertype.summon_cold_zone.name" : "Summon Cold Zone",
   "art5019sinjustice.powertype.enhance_weather.name" : "Enhance Weather",
+  "art5019sinjustice.powertype.revoke_tornado.name" : "Revoke Tornado",
+  "art5019sinjustice.powertype.revoke_mist.name" : "Revoke Mist",
+  "art5019sinjustice.powertype.revoke_cold_zone.name" : "Revoke Cold Zone",
+  "art5019sinjustice.powertype.devolve_weather.name" : "Devolve Weather",
+
 
   "death.attack.art5019sinjustice.air_pressure" : "%1$s couldn't handle the air pressure.",
   "death.attack.art5019sinjustice.acid" : "%1$s was dissolved in acid."
