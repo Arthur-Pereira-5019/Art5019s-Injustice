@@ -105,7 +105,6 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         for (int i = 0; i < tornadoStrength; i++) {
             serverLevel.sendParticles(CLOUD, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             serverLevel.sendParticles(SMOKE, true, false, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-            serverLevel.sendParticles(LARGE_SMOKE, false, false, x, y + 3 * i + si, z, 1 + i, 0.1 + i * 0.6, 0.1 + i, 0.1 + i * 0.6, (double) i / 20);
             BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) (vRadius+tornadoStrength), middle);
             if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength) {
                 serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
@@ -184,7 +183,6 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         double deltaMovementX = -relativeForce*(dx/ distance)+rotationSpeed*(dz/ distance);
         double deltaMovementZ = -relativeForce*(dz/ distance)-rotationSpeed*(dx/ distance);
         Vec3 vecna = new Vec3(deltaMovementX, relativeForce,deltaMovementZ);
-        System.out.println(deltaMovementX);
         e.addDeltaMovement(vecna);
         if(serverLevel.getRandom().nextFloat() < 0.1) {
             e.hurtServer(serverLevel, ModDamageTypes.getTornadoDamage(), (float) (relativeForce*20));

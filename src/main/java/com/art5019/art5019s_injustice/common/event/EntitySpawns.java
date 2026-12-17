@@ -12,6 +12,8 @@ import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 
+import java.util.Random;
+
 @EventBusSubscriber
 public class EntitySpawns {
     @SubscribeEvent
@@ -19,7 +21,8 @@ public class EntitySpawns {
         Level level = mobSpawnEvent.getLevel().getLevel();
         if(level instanceof ServerLevel sl) {
             if(sl.dimension() == Level.OVERWORLD) {
-                if(sl.getRandom().nextFloat() < 0.0002) {
+                Random random = new Random();
+                if(random.nextFloat() < 0.0002) {
                     if(Math.abs(sl.getSeaLevel()-mobSpawnEvent.getY()) < 20) {
                         EmissorHelper.appendMist(sl, mobSpawnEvent.getEntity().blockPosition(), 2000, 300, false);
                     }

@@ -85,10 +85,10 @@ public class ColdZoneEmissor extends Emissor implements RangedEmissor {
 
     @Override
     public void handle(ServerLevel serverLevel) {
+        BlockPos toFreeze = GeoHelper.randomCoordinates(radius, radius ,this.getBlockPos());
+        FreezingHelper.freezeBlock(serverLevel, toFreeze);
         float r = serverLevel.getRandom().nextFloat();
         if(r < 0.1) {
-            BlockPos toFreeze = GeoHelper.randomCoordinates(radius, radius ,this.getBlockPos());
-            FreezingHelper.freezeBlock(serverLevel, toFreeze);
             entities = GeoHelper.getEntitiesAt(this.getBlockPos(), radius, serverLevel);
         }
         serverLevel.sendParticles(SNOWFLAKE, true, true, getPosX(), getPosY(), getPosZ(), radius, radius, radius, radius, 0);

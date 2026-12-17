@@ -95,6 +95,22 @@ public class Storm extends Superpower {
                 800,
                 null,
                 10);
+        Power superChargeBarrage = new Power(null,
+                null,
+                new WindChargeBarrage(3,60),
+                null,
+                null,
+                900,
+                null,
+                11);
+        Power windChargeBarrage = new Power(null,
+                superChargeBarrage,
+                new WindChargeBarrage(5,40),
+                null,
+                null,
+                100,
+                null,
+                12);
         Power windWithstand = new Power(null,
                 null,
                 new WindWithstanding(3),
@@ -102,13 +118,14 @@ public class Storm extends Superpower {
                 null,
                 800,
                 null,
-                12);
+                13);
         powers.add(summonTornado);
         powers.add(summonLightning);
         powers.add(summonMist);
         powers.add(addWeather);
         powers.add(addColdZone);
         powers.add(evolveWeather);
+        powers.add(windChargeBarrage);
         //powers.add(windWithstand);
         super(powers, 1, TextDecoration.PURPLE, "storm", 2);
     }

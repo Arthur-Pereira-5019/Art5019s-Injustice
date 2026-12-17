@@ -53,12 +53,14 @@ public class EnhanceWeather extends PowerType{
             }
             BlockPos hit = new BlockPos((int) collision.x, (int) collision.y, (int) collision.z);
 
+            if(GeoHelper.findBlockInRadius(hit, serverLevel, 4, Blocks.POTENT_SULFUR)) {
+                EmissorHelper.appendAcidRain(serverLevel, hit.offset(0,8,0), 400, 2);
+                return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
+            }
             if(EmissorHelper.enhanceNearestEmissor(serverLevel, hit, this.getRadius(), searchFor, 1)) {
                 return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
             }
-            if(GeoHelper.findBlockInRadius(hit, serverLevel, 4, Blocks.POTENT_SULFUR)) {
-                EmissorHelper.appendAcidRain(serverLevel, hit.offset(0,8,0), 400, 2);
-            }
+
         }
         return new CooldownAnswer(0, CooldownType.USE_THIS);
     }
