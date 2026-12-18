@@ -161,12 +161,16 @@ public class GeoHelper {
     }
 
     public static Vec3 rayCastTillHit(int distance, float precision, Entity entity, ServerLevel serverLevel) {
+        return rayCastTillHit(distance, precision, entity, serverLevel, ClipContext.Fluid.NONE);
+    }
+
+    public static Vec3 rayCastTillHit(int distance, float precision, Entity entity, ServerLevel serverLevel, ClipContext.Fluid fluid) {
         double scaling = 0;
         int iterations = (int) Math.ceil(distance/precision);
         int repeating = 0;
         BlockPos lastPos = null;
         for(int i = 0; i < iterations; i++) {
-            BlockHitResult result = serverLevel.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(scaling)), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, entity));
+            BlockHitResult result = serverLevel.clip(new ClipContext(entity.getEyePosition(1f), entity.getEyePosition(1f).add(entity.getViewVector(1f).scale(scaling)), ClipContext.Block.OUTLINE, fluid, entity));
             BlockPos resultPos = result.getBlockPos();
             if(resultPos.equals(lastPos)) {
                 repeating += 1;

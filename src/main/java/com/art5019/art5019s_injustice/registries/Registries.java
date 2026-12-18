@@ -42,6 +42,9 @@ public class Registries {
     public static final Supplier<MapCodec<? extends Emissor>> ACID_RAIN =
             EMISSORS_DISPATCH.register("acid_rain", () -> AcidRainEmissor.ACID_RAIN);
 
+    public static final Supplier<MapCodec<? extends Emissor>> VORTEX =
+            EMISSORS_DISPATCH.register("vortex", () -> VortexEmissor.VORTEX);
+
     public static final ResourceKey<Registry<StreamCodec<? super RegistryFriendlyByteBuf, ? extends Emissor>>> EMISSOR_STREAM_REGISTRY_KEY =
             ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(MODID, "emissor_stream"));
 
@@ -62,6 +65,9 @@ public class Registries {
     
     public static final Supplier<StreamCodec<? super RegistryFriendlyByteBuf, ? extends Emissor>> ACID_RAIN_STREAM =
             EMISSOR_STREAM_DISPATCH.register("acid_rain", () -> AcidRainEmissor.ACID_RAIN_STREAM);
+
+    public static final Supplier<StreamCodec<? super RegistryFriendlyByteBuf, ? extends Emissor>> VORTEX_STREAM =
+            EMISSOR_STREAM_DISPATCH.register("vortex", () -> VortexEmissor.VORTEX_STREAM);
 
 
     @SubscribeEvent

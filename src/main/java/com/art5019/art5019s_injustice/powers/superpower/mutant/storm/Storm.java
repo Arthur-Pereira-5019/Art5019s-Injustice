@@ -24,7 +24,7 @@ public class Storm extends Superpower {
                 1);
         Power summonTornado = new Power(null,
                 revokeTornado,
-                new SummonTornado(500, 3F, new StormTornadoBooster()),
+                new SummonTornado(500, 3F, new StormTornadoBooster(), true),
                 null,
                 null,
                 6000,
@@ -97,7 +97,7 @@ public class Storm extends Superpower {
                 10);
         Power superChargeBarrage = new Power(null,
                 null,
-                new WindChargeBarrage(3,60),
+                new WindChargeBarrage(2,30),
                 null,
                 null,
                 900,

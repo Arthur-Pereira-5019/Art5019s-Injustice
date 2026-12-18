@@ -67,6 +67,12 @@ public class EmissorHelper {
         );
     }
 
+    public static void appendVortex(ServerLevel serverLevel, BlockPos blockPos, int tornadoDuration, float vortexStrength) {
+        appendEmissor(serverLevel,
+                 new VortexEmissor(expiryTick(tornadoDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), vortexStrength)
+        );
+    }
+
     public static void appendMist(ServerLevel serverLevel, BlockPos blockPos, int mistDuration, int mistRange, boolean visualEmissor) {
         appendEmissor(serverLevel,
              new MistEmissor(expiryTick(mistDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), mistRange, visualEmissor)
