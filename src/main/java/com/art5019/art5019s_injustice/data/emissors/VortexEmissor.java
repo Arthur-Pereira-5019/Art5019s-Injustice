@@ -88,11 +88,11 @@ public class VortexEmissor extends Emissor implements Mergeable {
 
         //Look-and-Feel and block breaking
         for (int i = 0; i < vortexStrength; i++) {
-            if(serverLevel.getBlockState(new BlockPos((int) x, (int) (y + 3 * i + si), (int) z)).is(WATER)) {
+            if(!serverLevel.getBlockState(new BlockPos((int) x, (int) (y + 3 * i + si), (int) z)).is(WATER)) {
                 break;
             }
             serverLevel.sendParticles(BUBBLE, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-            serverLevel.sendParticles(UNDERWATER, true, false, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+            serverLevel.sendParticles(UNDERWATER, true, true, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             /*BlockPos tryToBreak = GeoHelper.randomCoordinates((int) vortexStrength, (int) (vRadius+ vortexStrength), middle);
             if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < vortexStrength) {
                 serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);

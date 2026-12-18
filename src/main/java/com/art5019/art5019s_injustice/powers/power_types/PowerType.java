@@ -36,6 +36,10 @@ public abstract class PowerType {
 
     public abstract CooldownAnswer use(ServerPlayer serverPlayer);
 
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
+        return use(serverPlayer);
+    }
+
     public abstract PowerTypeBooster getBooster();
 
     public boolean isPassive() {

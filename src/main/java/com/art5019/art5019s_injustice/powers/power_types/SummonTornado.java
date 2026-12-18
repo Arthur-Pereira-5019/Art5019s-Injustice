@@ -52,6 +52,7 @@ public class SummonTornado extends PowerType {
                 for (int i = 0; i < 60; i++) {
                     if(!serverLevel.getBlockState(hit.offset(0,-i,0)).is(WATER)) {
                         EmissorHelper.appendVortex(serverLevel, hit.offset(0,-i+1,0), tornadoDuration, tornadoStrength + booster.strengthModifier(serverPlayer));
+                        break;
                     }
                 }
             } else {

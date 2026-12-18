@@ -52,15 +52,15 @@ public class Power {
         this.id = id;
     }
 
-    public int use(ServerPlayer serverPlayer, boolean secondary) {
+    public PowerUseAnswer use(ServerPlayer serverPlayer, boolean secondary) {
         if(secondary && secondaryPower != null) {
             return secondaryPower.use(serverPlayer, false);
         }
         CooldownAnswer answer = powerType.use(serverPlayer);
         if(answer.cooldownType() == CooldownType.USE_WRAPPER) {
-            return Math.max(0, defaultCooldown - powerType.getBooster().cooldownReducer(serverPlayer));
+            return new PowerUseAnswer(answer.isActivate(), Math.max(0, defaultCooldown - powerType.getBooster().cooldownReducer(serverPlayer)));
         }
-        return answer.cooldown();
+        return new PowerUseAnswer(answer.isActivate(), answer.cooldown());
     }
 
     public boolean canUse(ServerPlayer serverPlayer) {

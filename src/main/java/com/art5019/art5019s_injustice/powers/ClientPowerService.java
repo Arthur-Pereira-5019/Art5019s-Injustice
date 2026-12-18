@@ -27,9 +27,9 @@ public class ClientPowerService {
             Power actualPower = superpower.getPowerById(targetedPower.powerId());
             if(targetedPower.secondaryCooldown() == 0) {
                 if(actualPower.canUse(serverPlayer)) {
-                    int cooldown = actualPower.use(serverPlayer,true);
-                    if(cooldown > 0) {
-                        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), targetedPower.cooldown(), cooldown);
+                    PowerUseAnswer answer = actualPower.use(serverPlayer,true);
+                    if(answer.getCooldown() > 0) {
+                        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), targetedPower.cooldown(), answer.getCooldown(), answer.isActivate());
                         int pos = powers.indexOf(targetedPower);
                         powers.remove(targetedPower);
                         powers.add(pos, updatedCooldown);
@@ -42,9 +42,9 @@ public class ClientPowerService {
             Power actualPower = superpower.getPowerById(targetedPower.powerId());
             if(targetedPower.cooldown() == 0) {
                 if(actualPower.canUse(serverPlayer)) {
-                    int cooldown = actualPower.use(serverPlayer,false);
-                    if(cooldown > 0) {
-                        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), cooldown, targetedPower.secondaryCooldown());
+                    PowerUseAnswer answer = actualPower.use(serverPlayer,false);
+                    if(answer.getCooldown() > 0) {
+                        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), answer.getCooldown(), targetedPower.secondaryCooldown(), answer.isActivate());
                         int pos = powers.indexOf(targetedPower);
                         powers.remove(targetedPower);
                         powers.add(pos, updatedCooldown);
@@ -61,7 +61,7 @@ public class ClientPowerService {
     public static void resetCooldown(ServerPlayer player, int pos) {
         List<ClientPower> powers = player.getData(CLIENT_POWER);
         ClientPower targetedPower = powers.get(pos);
-        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), 0, 0);
+        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), 0, 0, targetedPower.active());
         powers.remove(targetedPower);
         powers.add(pos, updatedCooldown);
     }
