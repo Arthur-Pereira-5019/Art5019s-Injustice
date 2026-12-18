@@ -23,11 +23,11 @@ public class ClientPowerService {
         int shift = serverPlayer.getData(POWER_LIST_POS);
 
         ClientPower targetedPower = powers.get((key + shift) % powers.size());
+        Power actualPower = superpower.getPowerById(targetedPower.powerId());
         if(secondary) {
-            Power actualPower = superpower.getPowerById(targetedPower.powerId());
             if(targetedPower.secondaryCooldown() == 0) {
                 if(actualPower.canUse(serverPlayer)) {
-                    PowerUseAnswer answer = actualPower.use(serverPlayer,true);
+                    PowerUseAnswer answer = actualPower.use(serverPlayer,true, targetedPower.active());
                     if(answer.getCooldown() > 0) {
                         ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), targetedPower.cooldown(), answer.getCooldown(), answer.isActivate());
                         int pos = powers.indexOf(targetedPower);
@@ -39,10 +39,9 @@ public class ClientPowerService {
                 serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getSecondaryPower().getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
             }
         } else {
-            Power actualPower = superpower.getPowerById(targetedPower.powerId());
             if(targetedPower.cooldown() == 0) {
                 if(actualPower.canUse(serverPlayer)) {
-                    PowerUseAnswer answer = actualPower.use(serverPlayer,false);
+                    PowerUseAnswer answer = actualPower.use(serverPlayer,false, targetedPower.active());
                     if(answer.getCooldown() > 0) {
                         ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), answer.getCooldown(), targetedPower.secondaryCooldown(), answer.isActivate());
                         int pos = powers.indexOf(targetedPower);
@@ -64,6 +63,10 @@ public class ClientPowerService {
         ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), 0, 0, targetedPower.active());
         powers.remove(targetedPower);
         powers.add(pos, updatedCooldown);
+    }
+
+    public static Power getPowerFromClient(ClientPower clientPower) {
+        return SuperpowerService.getSuperpower(clientPower.superpowerId()).getPowerById(clientPower.powerId());
     }
 
     public static void attemptPowerShift(ServerPlayer player, int deltaY) {

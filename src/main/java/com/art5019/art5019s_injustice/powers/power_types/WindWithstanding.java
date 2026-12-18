@@ -24,7 +24,7 @@ public class WindWithstanding extends PowerType{
     }
 
     @Override
-    public CooldownAnswer use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
     }
 

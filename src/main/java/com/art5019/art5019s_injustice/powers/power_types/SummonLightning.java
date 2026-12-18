@@ -3,7 +3,6 @@ package com.art5019.art5019s_injustice.powers.power_types;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
-import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import com.art5019.art5019s_injustice.powers.booster.SummonLightningBooster;
 import net.minecraft.resources.Identifier;
@@ -42,7 +41,7 @@ public class SummonLightning extends PowerType{
     }
 
     @Override
-    public CooldownAnswer use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             int radiusBoost = 0;
             int powerBoost = 0;

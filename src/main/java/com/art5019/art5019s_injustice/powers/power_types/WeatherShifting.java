@@ -1,6 +1,5 @@
 package com.art5019.art5019s_injustice.powers.power_types;
 
-import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
@@ -27,7 +26,7 @@ public class WeatherShifting extends PowerType{
     }
 
     @Override
-    public CooldownAnswer use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         WeatherHelper.shiftWeather(serverPlayer.level(), shift);
         return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
     }

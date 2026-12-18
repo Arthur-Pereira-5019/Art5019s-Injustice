@@ -3,6 +3,7 @@ package com.art5019.art5019s_injustice.powers;
 import com.art5019.art5019s_injustice.powers.conditions.Condition;
 import com.art5019.art5019s_injustice.powers.conditions.ConditionAlways;
 import com.art5019.art5019s_injustice.powers.power_types.PowerType;
+import com.art5019.art5019s_injustice.powers.power_types.ToggleablePower;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -52,11 +53,11 @@ public class Power {
         this.id = id;
     }
 
-    public PowerUseAnswer use(ServerPlayer serverPlayer, boolean secondary) {
+    public PowerUseAnswer use(ServerPlayer serverPlayer, boolean secondary, boolean active) {
         if(secondary && secondaryPower != null) {
-            return secondaryPower.use(serverPlayer, false);
+            return secondaryPower.use(serverPlayer, false, active);
         }
-        CooldownAnswer answer = powerType.use(serverPlayer);
+        CooldownAnswer answer = powerType.use(serverPlayer, active);
         if(answer.cooldownType() == CooldownType.USE_WRAPPER) {
             return new PowerUseAnswer(answer.isActivate(), Math.max(0, defaultCooldown - powerType.getBooster().cooldownReducer(serverPlayer)));
         }
@@ -86,5 +87,9 @@ public class Power {
 
     public boolean isPassive() {
         return powerType.isPassive();
+    }
+
+    public PowerType getPowerType() {
+        return powerType;
     }
 }

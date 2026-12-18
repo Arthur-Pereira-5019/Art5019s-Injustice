@@ -32,7 +32,7 @@ public class SummonMist extends PowerType {
     }
 
     @Override
-    public CooldownAnswer use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             Vec3 collision = GeoHelper.rayCastTillHit(300, 0.5F, serverPlayer, serverLevel);
             if(collision == null) {

@@ -119,6 +119,14 @@ public class Storm extends Superpower {
                 800,
                 null,
                 13);
+        Power levitation = new Power(null,
+                null,
+                new LevitationPower(),
+                null,
+                null,
+                800,
+                null,
+                13);
         powers.add(summonTornado);
         powers.add(summonLightning);
         powers.add(summonMist);
@@ -126,6 +134,7 @@ public class Storm extends Superpower {
         powers.add(addColdZone);
         powers.add(evolveWeather);
         powers.add(windChargeBarrage);
+        powers.add(levitation);
         //powers.add(windWithstand);
         super(powers, 1, TextDecoration.PURPLE, "storm", 2);
     }

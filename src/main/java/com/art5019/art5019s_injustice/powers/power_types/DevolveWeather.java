@@ -11,8 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.PotentSulfurBlock;
 import net.minecraft.world.phys.Vec3;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
@@ -45,7 +43,7 @@ public class DevolveWeather extends PowerType{
     }
 
     @Override
-    public CooldownAnswer use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             Vec3 collision = GeoHelper.rayCastTillHit(this.getSearchRadius(), 0.5F, serverPlayer, serverLevel);
             if(collision == null) {

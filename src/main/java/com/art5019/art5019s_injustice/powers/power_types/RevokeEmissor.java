@@ -1,7 +1,6 @@
 package com.art5019.art5019s_injustice.powers.power_types;
 
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
-import com.art5019.art5019s_injustice.data.emissors.TornadoEmissor;
 import com.art5019.art5019s_injustice.helper.EmissorHelper;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.powers.CooldownAnswer;
@@ -34,7 +33,7 @@ public class RevokeEmissor extends PowerType{
     }
 
     @Override
-    public CooldownAnswer use(ServerPlayer serverPlayer) {
+    public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         if(serverPlayer.level() instanceof ServerLevel serverLevel) {
             Vec3 collision = GeoHelper.rayCastTillHit(this.getSearchRadius(), 0.5F, serverPlayer, serverLevel);
             if(collision == null) {

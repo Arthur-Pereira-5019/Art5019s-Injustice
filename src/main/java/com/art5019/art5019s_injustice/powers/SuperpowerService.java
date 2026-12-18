@@ -95,7 +95,7 @@ public class SuperpowerService {
                 }
             }
             if (!exists) {
-                clientPowers.add(new ClientPower(superpower.getSuperpowerId(), currentPowerId, 0, 0));
+                clientPowers.add(new ClientPower(superpower.getSuperpowerId(), currentPowerId, 0, 0, false));
             }
         }
         serverPlayer.setData(CLIENT_POWER, clientPowers);

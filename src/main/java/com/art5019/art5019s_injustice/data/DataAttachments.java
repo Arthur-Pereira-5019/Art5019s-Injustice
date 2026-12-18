@@ -36,7 +36,8 @@ public class DataAttachments {
                     Codec.INT.fieldOf("superpowerId").forGetter(ClientPower::superpowerId),
                     Codec.INT.fieldOf("powerId").forGetter(ClientPower::powerId),
                     Codec.INT.fieldOf("cooldown").forGetter(ClientPower::cooldown),
-                    Codec.INT.fieldOf("secondaryCooldown").forGetter(ClientPower::secondaryCooldown)
+                    Codec.INT.fieldOf("secondaryCooldown").forGetter(ClientPower::secondaryCooldown),
+                    Codec.BOOL.fieldOf("active").forGetter(ClientPower::active)
             ).apply(instance, ClientPower::new)
     );
 
