@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -76,6 +77,14 @@ public class EmissorHelper {
     public static void appendMist(ServerLevel serverLevel, BlockPos blockPos, int mistDuration, int mistRange, boolean visualEmissor) {
         appendEmissor(serverLevel,
              new MistEmissor(expiryTick(mistDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), mistRange, visualEmissor)
+        );
+    }
+
+    public static void appendWave(ServerLevel serverLevel, BlockPos blockPos, int waveDuration, float speed, float strength, double rot) {
+        Vec2 direction = GeoHelper.getComponentsDeg(rot);
+        Vec2 orthDirection = GeoHelper.getComponentsDeg(rot+90);
+        appendEmissor(serverLevel,
+             new WaveEmissor(expiryTick(waveDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), speed, strength, direction.x, direction.y, orthDirection.x, orthDirection.y)
         );
     }
 

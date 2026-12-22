@@ -17,10 +17,8 @@ public abstract class ToggleablePower extends PowerType {
     @Override
     public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {
         if(alreadyActive) {
-            System.out.println("tá batendo aqui 1");
             return new CooldownAnswer(0, CooldownType.USE_WRAPPER,false);
         }
-        System.out.println("tá batendo aqui 2");
-        return new CooldownAnswer(0, CooldownType.USE_WRAPPER,true);
+        return new CooldownAnswer(0, CooldownType.USE_THIS,true);
     }
 }

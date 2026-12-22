@@ -6,6 +6,7 @@ import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import com.art5019.art5019s_injustice.powers.booster.SummonLightningBooster;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
@@ -27,6 +28,7 @@ public class LevitationPower extends ToggleablePower{
     public void tick(ServerPlayer serverPlayer) {
         serverPlayer.addDeltaMovement(new Vec3(0,0.4,0));
         serverPlayer.hurtMarked = true;
+        serverPlayer.setPose(Pose.SLIDING);
     }
 
 

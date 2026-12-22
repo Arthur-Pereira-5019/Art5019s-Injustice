@@ -29,6 +29,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
+import static com.art5019.art5019s_injustice.data.damage.ModDamageTypes.*;
 import static net.minecraft.core.particles.ParticleTypes.*;
 import static net.minecraft.world.damagesource.DamageTypes.IN_FIRE;
 
@@ -103,19 +104,16 @@ public class AcidRainEmissor extends Emissor{
         int y = pos.getY();
         int z = pos.getZ();
 
-        Registry<DamageType> dTypeReg = serverLevel.damageSources().damageTypes;
-        Holder<DamageType> dType = dTypeReg.getOrThrow(IN_FIRE);
 
-
-        serverLevel.sendParticles(CLOUD, true, true, x, y, z, 8 + 8*strength, 1.25 + 0.25*strength , 0.7 + 0.1*strength, 1.25 + 0.25*strength, 0);
-        serverLevel.sendParticles(RAIN, true, true, x, y+0.5, z, 8 + 8*strength , 1.25 + 0.25*strength, 0.7 + 0.1*strength, 1.25 + 0.25*strength, 0);
-        List<Entity> entities = GeoHelper.getEntitiesAt(pos, 1.5 + 0.25*strength, 5*strength, serverLevel);
+        serverLevel.sendParticles(CLOUD, true, true, x, y, z, 10 + 12*strength, 1.25 + 2*strength , 0.7 + 0.1*strength, 1.25 + 2*strength, 0);
+        serverLevel.sendParticles(RAIN, true, true, x, y+0.5, z, 10 + 12*strength , 1.25 + 2*strength, 0.7 + 0.1*strength, 1.25 + 2*strength, 0);
+        List<Entity> entities = GeoHelper.getEntitiesAt(pos, 1.5 + 3*strength, 5*strength, serverLevel);
         RandomSource random = serverLevel.getRandom();
         if(random.nextFloat() < 0.1) {
             for (Entity entity : entities) {
                 BlockPos fixedPos = new BlockPos(entity.getBlockX(), y, entity.getBlockZ());
-                if(EntityHelper.canReachHead(fixedPos, serverLevel, entity, strength * 5)) {
-                    entity.hurtServer(serverLevel, new DamageSource(dType), 1F*strength);
+                if(EntityHelper.canReachHead(fixedPos, serverLevel, entity, strength * 10)) {
+                    entity.hurtServer(serverLevel, getAcidDamage(), 1F*strength);
                     if(entity instanceof LivingEntity livingEntity) {
                         EntityHelper.damageArmor((int) (strength*0.5F), livingEntity);
                     }

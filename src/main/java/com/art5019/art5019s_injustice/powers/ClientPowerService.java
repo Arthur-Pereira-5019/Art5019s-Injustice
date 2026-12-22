@@ -28,12 +28,10 @@ public class ClientPowerService {
             if(targetedPower.secondaryCooldown() == 0) {
                 if(actualPower.canUse(serverPlayer)) {
                     PowerUseAnswer answer = actualPower.use(serverPlayer,true, targetedPower.active());
-                    if(answer.getCooldown() > 0) {
-                        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), targetedPower.cooldown(), answer.getCooldown(), answer.isActivate());
-                        int pos = powers.indexOf(targetedPower);
-                        powers.remove(targetedPower);
-                        powers.add(pos, updatedCooldown);
-                    }
+                    ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), targetedPower.cooldown(), answer.getCooldown(), answer.isActivate());
+                    int pos = powers.indexOf(targetedPower);
+                    powers.remove(targetedPower);
+                    powers.add(pos, updatedCooldown);
                 }
             } else {
                 serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getSecondaryPower().getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
@@ -42,12 +40,10 @@ public class ClientPowerService {
             if(targetedPower.cooldown() == 0) {
                 if(actualPower.canUse(serverPlayer)) {
                     PowerUseAnswer answer = actualPower.use(serverPlayer,false, targetedPower.active());
-                    if(answer.getCooldown() > 0) {
-                        ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), answer.getCooldown(), targetedPower.secondaryCooldown(), answer.isActivate());
-                        int pos = powers.indexOf(targetedPower);
-                        powers.remove(targetedPower);
-                        powers.add(pos, updatedCooldown);
-                    }
+                    ClientPower updatedCooldown = new ClientPower(targetedPower.superpowerId(), targetedPower.powerId(), answer.getCooldown(), targetedPower.secondaryCooldown(), answer.isActivate());
+                    int pos = powers.indexOf(targetedPower);
+                    powers.remove(targetedPower);
+                    powers.add(pos, updatedCooldown);
                 }
             } else {
                 serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
