@@ -129,7 +129,7 @@ public class Storm extends Superpower {
                 13);
         Power summonWave = new Power(null,
                 null,
-                new SummonWave(400,0.01F,3,new StormTornadoBooster()),
+                new SummonWave(400,1F,3,new StormTornadoBooster()),
                 null,
                 null,
                 800,
@@ -144,7 +144,7 @@ public class Storm extends Superpower {
         powers.add(windChargeBarrage);
         powers.add(levitation);
         powers.add(summonWave);
-        //powers.add(windWithstand);
+        powers.add(windWithstand);
         super(powers, 1, TextDecoration.PURPLE, "storm", 2);
     }
 

@@ -24,6 +24,7 @@ import static net.minecraft.world.level.block.Block.UPDATE_ALL;
 import static net.minecraft.world.level.block.Blocks.LEVER;
 import static net.minecraft.world.level.block.Blocks.WATER;
 import static net.minecraft.world.level.block.LiquidBlock.LEVEL;
+import static net.minecraft.world.level.material.Fluids.FLOWING_WATER;
 
 public class WaveEmissor extends Emissor {
     private float strength;
@@ -32,6 +33,7 @@ public class WaveEmissor extends Emissor {
     private double zComponent;
     private double orthZComp;
     private float speed;
+    private static int walter = 0;
 
     public WaveEmissor(long expiryTick, double posX, double posY, double posZ, String uuid, float strength, float speed, double xComponent, double zComponent, double orthXComp, double orthZComp) {
         super(expiryTick, posX, posY, posZ, uuid);
@@ -141,29 +143,27 @@ public class WaveEmissor extends Emissor {
             minZ = (int) (z+orthZComp*strength);
             maxZ = (int) (z-orthZComp*strength);
         }
-
-        System.out.println(strength);
-
         for (BlockPos pos : BlockPos.betweenClosed(minX, (int) y, minZ, maxX, (int) (y+strength), maxZ)) {
             if (serverLevel.isEmptyBlock(pos)) {
-                BlockState state = WATER.defaultBlockState();
-                //state.setValue(LEVEL,5);
+                BlockState state = WATER.defaultBlockState().setValue(LEVEL,1);
                 serverLevel.setBlock(pos, state, UPDATE_ALL);
-                System.out.println("fax");
             }
-            serverLevel.players().forEach(p -> p.sendSystemMessage(Component.literal(pos.toString())));
         }
+        walter++;
 
-        if(!serverLevel.getBlockState(getBlockPos()).is(WATER)) {
+        if(!serverLevel.getBlockState(getBlockPos().below()).is(WATER)) {
             reduce = 0.11F;
         }
 
         if(strength > reduce) {
             strength -= reduce;
-            //EmissorHelper.removeEmissor(this, serverLevel);
+        } else {
+            EmissorHelper.removeEmissor(this, serverLevel);
         }
 
         moveTo(new Vec3(x+xComponent*speed,y,z+zComponent*speed), serverLevel);
+        System.out.println("Walter: "+ strength);
+        System.out.println(getBlockPos());
     }
 
     public double getzComponent() {

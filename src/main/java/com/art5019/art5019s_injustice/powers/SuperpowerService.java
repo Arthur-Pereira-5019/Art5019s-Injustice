@@ -1,6 +1,7 @@
 package com.art5019.art5019s_injustice.powers;
 
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
+import com.art5019.art5019s_injustice.powers.power_types.PowerType;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import com.art5019.art5019s_injustice.powers.superpower.SuperpowerGroup;
 import com.art5019.art5019s_injustice.powers.superpower.UndeterminedSuperpower;
@@ -84,7 +85,8 @@ public class SuperpowerService {
         } catch (Exception e) {
             return;
         }
-        List<Power> powers = superpower.getAvailablePowers(serverPlayer);
+        List<Power> powers = new ArrayList<>(superpower.getAvailablePowers(serverPlayer));
+        powers.removeIf(Power::isPassive);
         for (Power currentPower : powers) {
             int currentPowerId = currentPower.getId();
             boolean exists = false;
@@ -99,5 +101,16 @@ public class SuperpowerService {
             }
         }
         serverPlayer.setData(CLIENT_POWER, clientPowers);
+    }
+
+    public static boolean hasUnlockedPower(ServerPlayer sp, Class<? extends PowerType> powerType) {
+        int superpowerId = sp.getData(SUPERPOWER_ID);
+        Superpower superpower;
+        try {
+            superpower = SuperpowerService.getSuperpower(superpowerId);
+        } catch (Exception e) {
+            return false;
+        }
+        return superpower.getPowers().stream().anyMatch(x -> powerType.isInstance(x.getPowerType()) && x.canUse(sp));
     }
 }

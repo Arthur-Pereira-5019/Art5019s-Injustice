@@ -5,6 +5,8 @@ import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEven
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorUpdatedStateEvent;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.helper.MathHelper;
+import com.art5019.art5019s_injustice.powers.SuperpowerService;
+import com.art5019.art5019s_injustice.powers.power_types.WindWithstanding;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -122,9 +124,6 @@ public class TornadoEmissor extends Emissor implements Mergeable {
         //Entity-handling
         for (Entity e : entities) {
             applyMovement(e, serverLevel);
-            if (e instanceof ServerPlayer serverPlayer) {
-                serverPlayer.hurtMarked = true;
-            }
         }
 
         //Self move
@@ -163,7 +162,14 @@ public class TornadoEmissor extends Emissor implements Mergeable {
             blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getTornadoDamage(), (float) (relativeForce*2));
             return true;
         }
-        //if(livingEntity)
+        if(livingEntity instanceof ServerPlayer sp) {
+            if(SuperpowerService.hasUnlockedPower(sp, WindWithstanding.class)) {
+                return true;
+            } else {
+                sp.hurtMarked = true;
+                return false;
+            }
+        }
         return false;
     }
 
