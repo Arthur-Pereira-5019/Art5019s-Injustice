@@ -1,13 +1,7 @@
-package com.art5019.art5019s_injustice.powers.power_types;
+package com.art5019.art5019s_injustice.powers.power_types.emissor_summoning;
 
 import com.art5019.art5019s_injustice.data.emissors.TornadoEmissor;
-import com.art5019.art5019s_injustice.helper.EmissorHelper;
-import com.art5019.art5019s_injustice.helper.GeoHelper;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.phys.Vec3;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 

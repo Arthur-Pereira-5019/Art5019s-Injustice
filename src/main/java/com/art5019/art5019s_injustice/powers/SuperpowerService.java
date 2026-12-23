@@ -1,7 +1,9 @@
 package com.art5019.art5019s_injustice.powers;
 
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
-import com.art5019.art5019s_injustice.powers.power_types.PowerType;
+import com.art5019.art5019s_injustice.powers.power_types.PowerTypeArchetype;
+import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
+import com.art5019.art5019s_injustice.powers.power_types.TickablePassivePowerType;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import com.art5019.art5019s_injustice.powers.superpower.SuperpowerGroup;
 import com.art5019.art5019s_injustice.powers.superpower.UndeterminedSuperpower;
@@ -13,6 +15,8 @@ import com.art5019.art5019s_injustice.powers.superpower.mutant.cyclops.Cyclops;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.shadowcat.Shadowcat;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.storm.Storm;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.wolverine.Wolverine;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.common.Mod;
 
@@ -20,6 +24,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 import static com.art5019.art5019s_injustice.data.DataAttachments.*;
@@ -103,7 +110,7 @@ public class SuperpowerService {
         serverPlayer.setData(CLIENT_POWER, clientPowers);
     }
 
-    public static boolean hasUnlockedPower(ServerPlayer sp, Class<? extends PowerType> powerType) {
+    public static boolean hasUnlockedPower(ServerPlayer sp, Class<? extends PowerTypeArchetype> powerType) {
         int superpowerId = sp.getData(SUPERPOWER_ID);
         Superpower superpower;
         try {
@@ -112,5 +119,20 @@ public class SuperpowerService {
             return false;
         }
         return superpower.getPowers().stream().anyMatch(x -> powerType.isInstance(x.getPowerType()) && x.canUse(sp));
+    }
+
+    public static List<TickablePassivePowerType> getTickablePassivePowerTypes(ServerPlayer serverPlayer) {
+        int superpowerId = serverPlayer.getData(SUPERPOWER_ID);
+        Superpower superpower;
+        try {
+            superpower = SuperpowerService.getSuperpower(superpowerId);
+        } catch (Exception e) {
+            return new ArrayList<>();
+        }
+        return superpower.getPowers().stream().map(Power::getPowerType).filter(powerType -> powerType instanceof TickablePassivePowerType).map(x -> (TickablePassivePowerType) x).collect(Collectors.toList());
+    }
+
+    public static void notifyPowerTypeUser(ServerLevel serverLevel, Class<? extends PowerTypeArchetype> powerType, BiConsumer<ServerPlayer, ServerLevel> consumer) {
+        serverLevel.getServer().getPlayerList().getPlayers().forEach(x -> consumer.accept(x,serverLevel));
     }
 }

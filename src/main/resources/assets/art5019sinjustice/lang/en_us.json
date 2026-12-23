@@ -39,10 +39,10 @@
   "art5019sinjustice.power.scientific.shadowcat": "Beta-Level Mutant with identified density shifting genes.",
   "art5019sinjustice.power.scientific.wolverine": "Beta-Level Mutant with identified wolverine-like genes.",
 
-
+  "art5019sinjustice.dialog.storm.weather_sensing.rain": "It started raining...",
+  "art5019sinjustice.dialog.storm.weather_sensing.forest_fire": "An forest fire might be occurring at... %1$s %1$s %1$s",
 
   "art5019sinjustice.itemGroup.itens": "Itens",
-
 
   "art5019sinjustice.skill.engineering": "Engineering",
   "art5019sinjustice.skill.chemistry": "Chemistry",

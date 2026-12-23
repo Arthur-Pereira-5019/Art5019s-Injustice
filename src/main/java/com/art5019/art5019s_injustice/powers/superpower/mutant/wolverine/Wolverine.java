@@ -2,7 +2,6 @@ package com.art5019.art5019s_injustice.powers.superpower.mutant.wolverine;
 
 import com.art5019.art5019s_injustice.data.common.TextDecoration;
 import com.art5019.art5019s_injustice.powers.Power;
-import com.art5019.art5019s_injustice.powers.power_types.SummonTornado;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import net.minecraft.server.level.ServerPlayer;
 

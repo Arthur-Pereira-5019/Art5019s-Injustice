@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 
-public class WeatherShifting extends PowerType{
+public class WeatherShifting extends SelectablePowerType {
     private final int shift;
 
     public WeatherShifting(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int shift) {

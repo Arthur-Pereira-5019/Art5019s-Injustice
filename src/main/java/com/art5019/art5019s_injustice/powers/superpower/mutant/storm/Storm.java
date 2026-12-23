@@ -4,6 +4,9 @@ import com.art5019.art5019s_injustice.data.common.TextDecoration;
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.powers.Power;
 import com.art5019.art5019s_injustice.powers.power_types.*;
+import com.art5019.art5019s_injustice.powers.power_types.emissor_summoning.*;
+import com.art5019.art5019s_injustice.powers.power_types.resistances.ColdResistance;
+import com.art5019.art5019s_injustice.powers.power_types.resistances.WindWithstanding;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -111,14 +114,7 @@ public class Storm extends Superpower {
                 100,
                 null,
                 12);
-        Power windWithstand = new Power(null,
-                null,
-                new WindWithstanding(3),
-                null,
-                null,
-                800,
-                null,
-                13);
+        Power windWithstand = new Power(null, 13, new WindWithstanding(3));
         Power levitation = new Power(null,
                 null,
                 new LevitationPower(),
@@ -135,6 +131,8 @@ public class Storm extends Superpower {
                 800,
                 null,
                 14);
+        Power coldResistance = new Power(null, 15, new ColdResistance());
+        Power weatherSensing = new Power(null, 16, new WeatherSensing());
         powers.add(summonTornado);
         powers.add(summonLightning);
         powers.add(summonMist);
@@ -145,6 +143,9 @@ public class Storm extends Superpower {
         powers.add(levitation);
         powers.add(summonWave);
         powers.add(windWithstand);
+        powers.add(coldResistance);
+        powers.add(coldResistance);
+        powers.add(weatherSensing);
         super(powers, 1, TextDecoration.PURPLE, "storm", 2);
     }
 

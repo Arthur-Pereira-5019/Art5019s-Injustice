@@ -1,4 +1,4 @@
-package com.art5019.art5019s_injustice.powers.power_types;
+package com.art5019.art5019s_injustice.powers.power_types.emissor_summoning;
 
 import com.art5019.art5019s_injustice.helper.EmissorHelper;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
@@ -6,6 +6,7 @@ import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
+import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -14,21 +15,22 @@ import net.minecraft.world.phys.Vec3;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 
-public class SummonMist extends PowerType {
-    private int mistDuration;
-    private int mistRange;
+public class SummonColdZone extends SelectablePowerType {
+    private int zoneDuration;
+    private int zoneRadius;
 
-    public SummonMist(int mistDuration, int mistRange) {
-        this.mistDuration = mistDuration;
-        this.mistRange = mistRange;
-        super("art5019sinjustice.powertype.summon_mist.name",
+    public SummonColdZone(int zoneDuration, int zoneRadius) {
+        this.zoneDuration = zoneDuration;
+        this.zoneRadius = zoneRadius;
+        super("art5019sinjustice.powertype.summon_cold_zone.name",
                 Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_mist.description");
+                "art5019sinjustice.powertype.summon_cold_zone.description");
     }
 
-    public SummonMist(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int mistDuration) {
+    public SummonColdZone(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int zoneDuration, int zoneRadius) {
         super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.mistDuration = mistDuration;
+        this.zoneDuration = zoneDuration;
+        this.zoneRadius = zoneRadius;
     }
 
     @Override
@@ -39,7 +41,7 @@ public class SummonMist extends PowerType {
                 return new CooldownAnswer(0, CooldownType.USE_THIS);
             }
             BlockPos hit = new BlockPos((int) collision.x, (int) collision.y, (int) collision.z);
-            EmissorHelper.appendMist(serverLevel, hit, mistDuration, mistRange, true);
+            EmissorHelper.appendColdZone(serverLevel, hit, zoneDuration, zoneRadius);
             return new CooldownAnswer(0, CooldownType.USE_WRAPPER);
         }
         return new CooldownAnswer(0, CooldownType.USE_THIS);
@@ -50,3 +52,4 @@ public class SummonMist extends PowerType {
         return new EmptyPowerBooster();
     }
 }
+

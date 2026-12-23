@@ -2,6 +2,7 @@ package com.art5019.art5019s_injustice.common.event;
 
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
 import com.art5019.art5019s_injustice.powers.Power;
+import com.art5019.art5019s_injustice.powers.SuperpowerService;
 import com.art5019.art5019s_injustice.powers.power_types.ToggleablePower;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,6 +36,7 @@ public class PlayerTick {
                     }
                 });
                 serverPlayer.setData(CLIENT_POWER, reducedCooldown);
+                SuperpowerService.getTickablePassivePowerTypes(serverPlayer).forEach(x -> x.tick(serverPlayer));
             }
         }
     }

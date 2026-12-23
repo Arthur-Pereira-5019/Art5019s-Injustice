@@ -1,10 +1,11 @@
-package com.art5019.art5019s_injustice.powers.power_types;
+package com.art5019.art5019s_injustice.powers.power_types.emissor_summoning;
 
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import com.art5019.art5019s_injustice.powers.booster.SummonLightningBooster;
+import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,7 +19,7 @@ import javax.annotation.Nullable;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 
-public class SummonLightning extends PowerType{
+public class SummonLightning extends SelectablePowerType {
     private int radius;
     private int lightningPower;
     private SummonLightningBooster summonLightningBooster;

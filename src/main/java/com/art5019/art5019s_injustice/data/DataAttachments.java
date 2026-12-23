@@ -3,6 +3,7 @@ package com.art5019.art5019s_injustice.data;
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
 import com.art5019.art5019s_injustice.data.records.skill.PlayerSkill;
+import com.art5019.art5019s_injustice.data.records.world.ChunkIncendiaryData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -28,6 +29,13 @@ public class DataAttachments {
                     Codec.INT.fieldOf("skillId").forGetter(PlayerSkill::skillId),
                     Codec.INT.fieldOf("xp").forGetter(PlayerSkill::xp)
             ).apply(instance, PlayerSkill::new)
+    );
+
+    public static final Codec<ChunkIncendiaryData> INCENDIARY_DATA = RecordCodecBuilder.create(instance ->
+            instance.group(
+                    Codec.LONG.fieldOf("lastTimeUpdated").forGetter(ChunkIncendiaryData::lastTimeUpdated),
+                    Codec.INT.fieldOf("burned").forGetter(ChunkIncendiaryData::burned)
+            ).apply(instance, ChunkIncendiaryData::new)
     );
 
 
@@ -104,16 +112,15 @@ public class DataAttachments {
                     .build()
     );
 
-    public static final Supplier<AttachmentType<Integer>> GRAPHICS_STACK = ATTACHMENT_TYPES.register(
-            "graphics_stack", () -> AttachmentType.builder(() -> 1).serialize(Codec.INT.fieldOf("graphics_stack"))
-                    .copyOnDeath()
-                    .build()
-    );
 
     public static final Supplier<AttachmentType<Integer>> POWER_LIST_POS = ATTACHMENT_TYPES.register(
             "power_list_pos", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("power_list_pos"))
                     .copyOnDeath()
                     .build()
+    );
+
+    public static final Supplier<AttachmentType<ChunkIncendiaryData>> INCENDIARY_DATA_ATTACHMENT = ATTACHMENT_TYPES.register(
+            "incendiary_data", () -> AttachmentType.builder(() -> new ChunkIncendiaryData(0,0)).serialize(INCENDIARY_DATA.fieldOf("incendiary_data")).build()
     );
 
 }

@@ -16,7 +16,7 @@ import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 import static com.art5019.art5019s_injustice.common.event.ServerLevelTick.queueServerWork;
 import static net.minecraft.world.item.Items.WIND_CHARGE;
 
-public class WindChargeBarrage extends PowerType{
+public class WindChargeBarrage extends SelectablePowerType {
     private int cadency;
     private int duration;
 

@@ -2,18 +2,16 @@ package com.art5019.art5019s_injustice.data.emissors;
 
 import com.art5019.art5019s_injustice.data.damage.ModDamageTypes;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
-import com.art5019.art5019s_injustice.data.emissors.event.EmissorUpdatedStateEvent;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.helper.MathHelper;
 import com.art5019.art5019s_injustice.powers.SuperpowerService;
-import com.art5019.art5019s_injustice.powers.power_types.WindWithstanding;
+import com.art5019.art5019s_injustice.powers.power_types.resistances.WindWithstanding;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -21,9 +19,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.minecraft.world.phys.Vec2;
@@ -35,7 +31,6 @@ import java.util.UUID;
 
 import static net.minecraft.core.particles.ParticleTypes.*;
 import static net.minecraft.sounds.SoundEvents.*;
-import static net.minecraft.world.damagesource.DamageTypes.GENERIC;
 
 public class TornadoEmissor extends Emissor implements Mergeable {
     private float tornadoStrength;

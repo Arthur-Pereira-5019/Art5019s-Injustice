@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 
-public class EnhanceWeather extends PowerType{
+public class EnhanceWeather extends SelectablePowerType {
     private int searchRadius;
     private int radius;
     private final Class<? extends Emissor> searchFor;
