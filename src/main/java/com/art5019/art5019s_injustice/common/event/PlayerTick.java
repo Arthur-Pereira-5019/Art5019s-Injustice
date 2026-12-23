@@ -29,7 +29,6 @@ public class PlayerTick {
                     reducedCooldown.add(new ClientPower(x.superpowerId(), x.powerId(), Math.max(x.cooldown()-1,0),Math.max(x.secondaryCooldown()-1,0),x.active()));
                     if(x.active()) {
                         Power power = getPowerFromClient(x);
-                        System.out.println("active");
                         if(power.getPowerType() instanceof ToggleablePower toggleablePower) {
                             toggleablePower.tick(serverPlayer);
                         }

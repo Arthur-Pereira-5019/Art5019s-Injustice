@@ -10,6 +10,7 @@ import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -121,24 +122,48 @@ public class WaveEmissor extends Emissor {
         double y = getPosY();
         double z = getPosZ();
 
-        moveTo(new Vec3(x+xComponent*speed,y,z+zComponent*speed), serverLevel);
-        for (BlockPos pos : BlockPos.betweenClosed((int) (x-orthXComp*strength), (int) y, (int) (z-orthZComp*strength), (int) (x+orthXComp*strength), (int) (y+strength), (int) (z+orthZComp))) {
-            if(serverLevel.isEmptyBlock(pos)) {
-                BlockState state = WATER.defaultBlockState();
-                state.setValue(LEVEL,5);
-                serverLevel.setBlock(pos, state, UPDATE_ALL);
-            }
+        int minX;
+        int minZ;
+        int maxX;
+        int maxZ;
+        if(orthXComp > 0) {
+            minX = (int) (x-orthXComp*strength);
+            maxX = (int) (x+orthXComp*strength);
+        } else {
+            minX = (int) (x+orthXComp*strength);
+            maxX = (int) (x-orthXComp*strength);
         }
 
+        if(orthZComp > 0) {
+            minZ = (int) (z-orthZComp*strength);
+            maxZ = (int) (z+orthZComp*strength);
+        } else {
+            minZ = (int) (z+orthZComp*strength);
+            maxZ = (int) (z-orthZComp*strength);
+        }
+
+        System.out.println(strength);
+
+        for (BlockPos pos : BlockPos.betweenClosed(minX, (int) y, minZ, maxX, (int) (y+strength), maxZ)) {
+            if (serverLevel.isEmptyBlock(pos)) {
+                BlockState state = WATER.defaultBlockState();
+                //state.setValue(LEVEL,5);
+                serverLevel.setBlock(pos, state, UPDATE_ALL);
+                System.out.println("fax");
+            }
+            serverLevel.players().forEach(p -> p.sendSystemMessage(Component.literal(pos.toString())));
+        }
 
         if(!serverLevel.getBlockState(getBlockPos()).is(WATER)) {
             reduce = 0.11F;
         }
 
-        strength -= reduce;
-        if(strength <= 0) {
-            EmissorHelper.removeEmissor(this, serverLevel);
+        if(strength > reduce) {
+            strength -= reduce;
+            //EmissorHelper.removeEmissor(this, serverLevel);
         }
+
+        moveTo(new Vec3(x+xComponent*speed,y,z+zComponent*speed), serverLevel);
     }
 
     public double getzComponent() {

@@ -84,7 +84,7 @@ public class EmissorHelper {
         Vec2 direction = GeoHelper.getComponentsDeg(rot);
         Vec2 orthDirection = GeoHelper.getComponentsDeg(rot+90);
         appendEmissor(serverLevel,
-             new WaveEmissor(expiryTick(waveDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), speed, strength, direction.x, direction.y, orthDirection.x, orthDirection.y)
+             new WaveEmissor(expiryTick(waveDuration, serverLevel), blockPos.getX(), blockPos.getY(), blockPos.getZ(), strength, speed, direction.x, direction.y, orthDirection.x, orthDirection.y)
         );
     }
 
