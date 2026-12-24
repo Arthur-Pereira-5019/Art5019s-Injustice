@@ -40,7 +40,13 @@
   "art5019sinjustice.power.scientific.wolverine": "Beta-Level Mutant with identified wolverine-like genes.",
 
   "art5019sinjustice.dialog.storm.weather_sensing.rain": "It started raining...",
-  "art5019sinjustice.dialog.storm.weather_sensing.forest_fire": "An forest fire might be occurring at... %1$s %1$s %1$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.acid_rain": "An acid rain cloud formed at %1$s %2$s %3$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.forest_fire": "A forest fire might be occurring at %1$s %2$s %3$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.tornado": "Level %1$s abnormal atmospheric pressure at %2$s %3$s %4$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.vortex": "Level %1$s abnormal water flux at %1$s %2$s %3$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.mist": "An epicenter of fog has begun at %1$s %2$s %3$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.lightning_bolt": "A Lightning Bolt struck %1$s %2$s %3$s",
+  "art5019sinjustice.dialog.storm.weather_sensing.cold_zone": "Abnormal low temperature air mass at %1$s %2$s %3$s",
 
   "art5019sinjustice.itemGroup.itens": "Itens",
 

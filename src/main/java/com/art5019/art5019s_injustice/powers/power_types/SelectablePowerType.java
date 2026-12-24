@@ -9,6 +9,10 @@ public abstract class SelectablePowerType extends PowerTypeArchetype {
         super(defaultTranslatable, defaultDescription, defaultIconSource);
     }
 
+    public SelectablePowerType(String name) {
+        super(name);
+    }
+
     public abstract CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive);
 
 }

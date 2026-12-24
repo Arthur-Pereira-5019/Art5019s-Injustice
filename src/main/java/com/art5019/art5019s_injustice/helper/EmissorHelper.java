@@ -1,6 +1,7 @@
 package com.art5019.art5019s_injustice.helper;
 
 import com.art5019.art5019s_injustice.data.RangedEmissor;
+import com.art5019.art5019s_injustice.data.emissors.event.EmissorAppendedEvent;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorUpdatedStateEvent;
 import com.art5019.art5019s_injustice.data.emissors.*;
 import com.art5019.art5019s_injustice.data.emissors.MistEmissor;
@@ -45,6 +46,7 @@ public class EmissorHelper {
             }
         }
         serverLevel.setData(EMISSORS_ATTACHMENT, emissors);
+        NeoForge.EVENT_BUS.post(new EmissorAppendedEvent(emissor, serverLevel));
     }
 
     public static void removeEmissor(Emissor emissor, ServerLevel serverLevel) {

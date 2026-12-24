@@ -1,13 +1,18 @@
 package com.art5019.art5019s_injustice.powers;
 
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
+import com.art5019.art5019s_injustice.powers.power_types.PowerTypeArchetype;
+import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
+import com.art5019.art5019s_injustice.powers.power_types.ToggleablePower;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.TEST;
 import static com.art5019.art5019s_injustice.data.DataAttachments.*;
@@ -63,6 +68,31 @@ public class ClientPowerService {
 
     public static Power getPowerFromClient(ClientPower clientPower) {
         return SuperpowerService.getSuperpower(clientPower.superpowerId()).getPowerById(clientPower.powerId());
+    }
+
+    public static void notifyActivePower(ServerLevel serverLevel, Class<? extends SelectablePowerType> powerType, BiConsumer<ServerPlayer, ServerLevel> consumer) {
+        List<ServerPlayer> players = serverLevel.getServer().getPlayerList().getPlayers();
+        for (ServerPlayer player : players) {
+            int superpowerId = player.getData(SUPERPOWER_ID);
+            Superpower superpower;
+            try {
+                superpower = SuperpowerService.getSuperpower(superpowerId);
+                List<Power> powers = superpower.getPowers();
+                for (Power power : powers) {
+                    if(powerType.isInstance(power.getPowerType())) {
+                        List<ClientPower> cPowers = new ArrayList<>(player.getData(CLIENT_POWER));
+                        for (ClientPower cPower : cPowers) {
+                            if(cPower.active() && cPower.powerId() == power.getId() && superpowerId == cPower.superpowerId()) {
+                                consumer.accept(player,serverLevel);
+                            }
+                        }
+                    }
+                }
+
+            } catch (Exception ignore) {
+
+            }
+        }
     }
 
     public static void attemptPowerShift(ServerPlayer player, int deltaY) {

@@ -10,10 +10,12 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +34,7 @@ import java.util.UUID;
 import static net.minecraft.core.particles.ParticleTypes.*;
 import static net.minecraft.sounds.SoundEvents.*;
 
-public class TornadoEmissor extends Emissor implements Mergeable {
+public class TornadoEmissor extends WeatherEmissor implements Mergeable {
     private float tornadoStrength;
     private double basicForce;
     private float xComponent;
@@ -258,5 +260,10 @@ public class TornadoEmissor extends Emissor implements Mergeable {
     @Override
     public boolean optimizedQuery() {
         return true;
+    }
+
+    @Override
+    public Component getEventDialog() {
+        return getEventDialog("tornado", ChatFormatting.DARK_GRAY);
     }
 }

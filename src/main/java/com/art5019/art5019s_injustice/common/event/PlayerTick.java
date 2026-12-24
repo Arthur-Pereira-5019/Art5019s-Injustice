@@ -3,7 +3,7 @@ package com.art5019.art5019s_injustice.common.event;
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
 import com.art5019.art5019s_injustice.powers.Power;
 import com.art5019.art5019s_injustice.powers.SuperpowerService;
-import com.art5019.art5019s_injustice.powers.power_types.ToggleablePower;
+import com.art5019.art5019s_injustice.powers.power_types.ToggleableTickablePower;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -30,8 +30,8 @@ public class PlayerTick {
                     reducedCooldown.add(new ClientPower(x.superpowerId(), x.powerId(), Math.max(x.cooldown()-1,0),Math.max(x.secondaryCooldown()-1,0),x.active()));
                     if(x.active()) {
                         Power power = getPowerFromClient(x);
-                        if(power.getPowerType() instanceof ToggleablePower toggleablePower) {
-                            toggleablePower.tick(serverPlayer);
+                        if(power.getPowerType() instanceof ToggleableTickablePower toggleableTickablePower) {
+                            toggleableTickablePower.tick(serverPlayer);
                         }
                     }
                 });

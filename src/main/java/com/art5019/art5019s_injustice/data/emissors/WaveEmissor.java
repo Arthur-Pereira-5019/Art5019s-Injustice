@@ -6,6 +6,7 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -26,7 +27,7 @@ import static net.minecraft.world.level.block.Blocks.WATER;
 import static net.minecraft.world.level.block.LiquidBlock.LEVEL;
 import static net.minecraft.world.level.material.Fluids.FLOWING_WATER;
 
-public class WaveEmissor extends Emissor {
+public class WaveEmissor extends WeatherEmissor {
     private float strength;
     private double xComponent;
     private double orthXComp;
@@ -188,5 +189,10 @@ public class WaveEmissor extends Emissor {
 
     public double getOrthXComp() {
         return orthXComp;
+    }
+
+    @Override
+    public Component getEventDialog() {
+        return getEventDialog("blue", ChatFormatting.BLUE);
     }
 }

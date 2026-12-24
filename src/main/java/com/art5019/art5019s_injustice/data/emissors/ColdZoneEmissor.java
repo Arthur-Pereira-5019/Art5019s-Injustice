@@ -6,9 +6,11 @@ import com.art5019.art5019s_injustice.powers.helper.FreezingHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +23,7 @@ import java.util.UUID;
 
 import static net.minecraft.core.particles.ParticleTypes.*;
 
-public class ColdZoneEmissor extends Emissor implements RangedEmissor {
+public class ColdZoneEmissor extends WeatherEmissor implements RangedEmissor {
     private int radius;
     private List<Entity> entities = new ArrayList<>();
     public static final MapCodec<ColdZoneEmissor> COLD_ZONE = RecordCodecBuilder.mapCodec(instance ->
@@ -107,5 +109,10 @@ public class ColdZoneEmissor extends Emissor implements RangedEmissor {
 
     public void setRadius(int radius) {
         this.radius = radius;
+    }
+
+    @Override
+    public Component getEventDialog() {
+        return getEventDialog("cold_zone", ChatFormatting.AQUA);
     }
 }

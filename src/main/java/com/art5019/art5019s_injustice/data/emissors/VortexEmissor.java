@@ -8,10 +8,12 @@ import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +34,7 @@ import static net.minecraft.sounds.SoundEvents.BAT_TAKEOFF;
 import static net.minecraft.sounds.SoundEvents.BREEZE_IDLE_AIR;
 import static net.minecraft.world.level.block.Blocks.WATER;
 
-public class VortexEmissor extends Emissor implements Mergeable {
+public class VortexEmissor extends WeatherEmissor implements Mergeable {
     private float vortexStrength;
     private double basicForce;
 
@@ -210,5 +212,10 @@ public class VortexEmissor extends Emissor implements Mergeable {
     @Override
     public boolean optimizedQuery() {
         return true;
+    }
+
+    @Override
+    public Component getEventDialog() {
+        return getEventDialog("vortex", ChatFormatting.DARK_BLUE);
     }
 }

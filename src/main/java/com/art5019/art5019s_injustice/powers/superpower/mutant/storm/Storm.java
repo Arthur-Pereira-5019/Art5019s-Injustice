@@ -32,15 +32,23 @@ public class Storm extends Superpower {
                 null,
                 6000,
                 null,
-                1);
-        Power summonLightning = new Power(null,
+                2);
+        Power summonLightningStrong = new Power(null,
                 null,
+                new SummonLightning(300, 3, new StormLightningBooster()),
+                null,
+                null,
+                3200,
+                null,
+                3);
+        Power summonLightning = new Power(null,
+                summonLightningStrong,
                 new SummonLightning(300, 2, new StormLightningBooster()),
                 null,
                 null,
                 2400,
                 null,
-                2);
+                4);
         Power revokeMist = new Power(null,
                 null,
                 new RevokeMist(300, 32),
@@ -48,7 +56,7 @@ public class Storm extends Superpower {
                 null,
                 1200,
                 null,
-                3);
+                5);
         Power summonMist = new Power(null,
                 revokeMist,
                 new SummonMist(4800, 96),
@@ -56,7 +64,7 @@ public class Storm extends Superpower {
                 null,
                 6000,
                 null,
-                4);
+                6);
         Power reduceWeather = new Power(null,
                 null,
                 new WeatherShifting(-1),
@@ -64,7 +72,7 @@ public class Storm extends Superpower {
                 null,
                 3600,
                 null,
-                5);
+                7);
         Power addWeather = new Power(null,
                 reduceWeather,
                 new WeatherShifting(1),
@@ -72,8 +80,8 @@ public class Storm extends Superpower {
                 null,
                 3600,
                 null,
-                6);
-        Power revokeColdZone = new Power(null, null, new RevokeColdZone(1800,64), null, null, 2400, null, 7);
+                8);
+        Power revokeColdZone = new Power(null, null, new RevokeColdZone(1800,64), null, null, 2400, null, 9);
         Power addColdZone = new Power(null,
                 revokeColdZone,
                 new SummonColdZone(1800, 32),
@@ -81,7 +89,7 @@ public class Storm extends Superpower {
                 null,
                 3600,
                 null,
-                8);
+                10);
         Power devolveWeather = new Power(null,
                 null,
                 new DevolveWeather(32, 200, Emissor.class),
@@ -89,7 +97,7 @@ public class Storm extends Superpower {
                 null,
                 800,
                 null,
-                9);
+                11);
         Power evolveWeather = new Power(null,
                 devolveWeather,
                 new EnhanceWeather(32, 200, Emissor.class),
@@ -97,7 +105,7 @@ public class Storm extends Superpower {
                 null,
                 800,
                 null,
-                10);
+                12);
         Power superChargeBarrage = new Power(null,
                 null,
                 new WindChargeBarrage(2,30),
@@ -105,7 +113,7 @@ public class Storm extends Superpower {
                 null,
                 900,
                 null,
-                11);
+                13);
         Power windChargeBarrage = new Power(null,
                 superChargeBarrage,
                 new WindChargeBarrage(5,40),
@@ -113,8 +121,8 @@ public class Storm extends Superpower {
                 null,
                 100,
                 null,
-                12);
-        Power windWithstand = new Power(null, 13, new WindWithstanding(3));
+                14);
+        Power windWithstand = new Power(null, 15, new WindWithstanding(3));
         Power levitation = new Power(null,
                 null,
                 new LevitationPower(),
@@ -122,7 +130,7 @@ public class Storm extends Superpower {
                 null,
                 800,
                 null,
-                13);
+                16);
         Power summonWave = new Power(null,
                 null,
                 new SummonWave(400,1F,3,new StormTornadoBooster()),
@@ -130,9 +138,9 @@ public class Storm extends Superpower {
                 null,
                 800,
                 null,
-                14);
-        Power coldResistance = new Power(null, 15, new ColdResistance());
-        Power weatherSensing = new Power(null, 16, new WeatherSensing());
+                17);
+        Power coldResistance = new Power(null, 18, new ColdResistance());
+        Power weatherSensing = new Power(null, 19, new WeatherSensing());
         powers.add(summonTornado);
         powers.add(summonLightning);
         powers.add(summonMist);

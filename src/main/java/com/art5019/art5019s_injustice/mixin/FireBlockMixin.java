@@ -36,7 +36,7 @@ public class FireBlockMixin {
                 chunk.setData(INCENDIARY_DATA_ATTACHMENT, new ChunkIncendiaryData(time, newFireAmount));
                 if(newFireAmount % 15 == 0) {
                     SuperpowerService.notifyPowerTypeUser(sl, WeatherSensing.class, (p,l) -> {
-                        if(p.level().equals(l)) {
+                        if(p.level().equals(l) && p.isCrouching()) {
                             p.sendOverlayMessage(Component.translatable("art5019sinjustice.dialog.storm.weather_sensing.forest_fire",pos.getX(),pos.getY(),pos.getZ()));
                         }
                     });

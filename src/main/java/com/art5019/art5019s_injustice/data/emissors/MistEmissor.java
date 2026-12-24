@@ -4,8 +4,10 @@ import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
@@ -19,7 +21,7 @@ import java.util.UUID;
 import static com.art5019.art5019s_injustice.effects.Effects.MIST_EFFECT;
 import static net.minecraft.core.particles.ParticleTypes.CLOUD;
 
-public class MistEmissor extends Emissor {
+public class MistEmissor extends WeatherEmissor {
     private int mistRange;
     private final boolean visualEmissor;
     public static final MapCodec<MistEmissor> MIST = RecordCodecBuilder.mapCodec(instance ->
@@ -107,5 +109,10 @@ public class MistEmissor extends Emissor {
 
     public int getMistRange() {
         return mistRange;
+    }
+
+    @Override
+    public Component getEventDialog() {
+        return getEventDialog("mist", ChatFormatting.GRAY);
     }
 }

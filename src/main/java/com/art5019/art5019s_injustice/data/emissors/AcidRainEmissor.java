@@ -5,11 +5,13 @@ import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.MinecraftServer;
@@ -33,7 +35,7 @@ import static com.art5019.art5019s_injustice.data.damage.ModDamageTypes.*;
 import static net.minecraft.core.particles.ParticleTypes.*;
 import static net.minecraft.world.damagesource.DamageTypes.IN_FIRE;
 
-public class AcidRainEmissor extends Emissor{
+public class AcidRainEmissor extends WeatherEmissor {
     private int strength;
     public AcidRainEmissor(long expiryTick, double posX, double posY, double posZ, int strength) {
         super(expiryTick, posX, posY, posZ, UUID.randomUUID().toString());
@@ -124,5 +126,10 @@ public class AcidRainEmissor extends Emissor{
 
     public int getStrength() {
         return strength;
+    }
+
+    @Override
+    public Component getEventDialog() {
+        return getEventDialog("acid_rain", ChatFormatting.GREEN);
     }
 }

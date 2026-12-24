@@ -18,6 +18,7 @@ import com.art5019.art5019s_injustice.powers.superpower.mutant.wolverine.Wolveri
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.common.Mod;
 
 import java.util.ArrayList;
@@ -133,6 +134,18 @@ public class SuperpowerService {
     }
 
     public static void notifyPowerTypeUser(ServerLevel serverLevel, Class<? extends PowerTypeArchetype> powerType, BiConsumer<ServerPlayer, ServerLevel> consumer) {
-        serverLevel.getServer().getPlayerList().getPlayers().forEach(x -> consumer.accept(x,serverLevel));
+        List<ServerPlayer> players = serverLevel.getServer().getPlayerList().getPlayers();
+        for (ServerPlayer player : players) {
+            int superpowerId = player.getData(SUPERPOWER_ID);
+            Superpower superpower;
+            try {
+                superpower = SuperpowerService.getSuperpower(superpowerId);
+                if(superpower.getPowers().stream().anyMatch(x -> powerType.isInstance(x.getPowerType()))) {
+                    consumer.accept(player,serverLevel);
+                }
+            } catch (Exception ignore) {
+
+            }
+        }
     }
 }
