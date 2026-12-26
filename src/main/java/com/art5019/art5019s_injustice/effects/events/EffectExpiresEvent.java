@@ -60,8 +60,9 @@ public class EffectExpiresEvent {
 
     public static void blindnessDarknessAdded(LivingEntity entity) {
         AttributeInstance instance = entity.getAttributes().getInstance(FOLLOW_RANGE);
+        double range = entity.getAttributes().getValue(FOLLOW_RANGE);
         if(instance != null) {
-            instance.addTransientModifier(new AttributeModifier(BLINDNESS_DARKNESS_MODIFIER, -24, AttributeModifier.Operation.ADD_VALUE));
+            instance.addTransientModifier(new AttributeModifier(BLINDNESS_DARKNESS_MODIFIER, -(range-12), AttributeModifier.Operation.ADD_VALUE));
         }
     }
 

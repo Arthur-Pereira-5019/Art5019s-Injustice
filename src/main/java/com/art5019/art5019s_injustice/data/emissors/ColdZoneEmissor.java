@@ -95,9 +95,9 @@ public class ColdZoneEmissor extends WeatherEmissor implements RangedEmissor {
         }
         serverLevel.sendParticles(SNOWFLAKE, true, true, getPosX(), getPosY(), getPosZ(), radius, radius, radius, radius, 0);
         for (Entity entity : entities) {
-            if(entity instanceof LivingEntity livingEntity) {
-                livingEntity.setTicksFrozen(Math.min(livingEntity.getTicksRequiredToFreeze()*2, livingEntity.getTicksFrozen() + (livingEntity.isInWater() ? 6 : 3)));
-                livingEntity.extinguishFire();
+            if(entity.canFreeze()) {
+                entity.setTicksFrozen(Math.min(entity.getTicksRequiredToFreeze()*2, entity.getTicksFrozen() + (entity.isInWater() ? 6 : 3)));
+                entity.extinguishFire();
             }
 
         }
@@ -113,6 +113,6 @@ public class ColdZoneEmissor extends WeatherEmissor implements RangedEmissor {
 
     @Override
     public Component getEventDialog() {
-        return getEventDialog("cold_zone", ChatFormatting.AQUA);
+        return getEventDialog("cold_zone", ChatFormatting.AQUA, new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
 }

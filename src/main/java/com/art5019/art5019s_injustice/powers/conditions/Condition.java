@@ -1,8 +1,9 @@
 package com.art5019.art5019s_injustice.powers.conditions;
 
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 
 @FunctionalInterface
 public interface Condition {
-    public abstract boolean shouldUse(ServerPlayer serverPlayer);
+    public abstract boolean shouldUse(Player player);
 }

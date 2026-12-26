@@ -1,5 +1,6 @@
 package com.art5019.art5019s_injustice.mixin;
 
+import com.art5019.art5019s_injustice.powers.ClientPowerService;
 import com.art5019.art5019s_injustice.powers.SuperpowerService;
 import com.art5019.art5019s_injustice.powers.power_types.WeatherSensing;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -15,11 +16,13 @@ public class ServerLevelMixin {
     @Inject(method = "advanceWeatherCycle", at = @At("TAIL"))
     private void advanceWeatherCycle(CallbackInfo ci, @Local(name = "wasRaining") boolean wasRaining) {
         ServerLevel serverLevel = (ServerLevel) (Object) this;
-        if (wasRaining != serverLevel.isRaining()) {
-            SuperpowerService.notifyPowerTypeUser(serverLevel, WeatherSensing.class, (sp, sl) -> {
-                if(sp.isCrouching()) {
-                    sp.sendOverlayMessage(Component.translatable("art5019sinjustice.dialog.storm.weather_sensing.rain"));
-                }
+        if (serverLevel.isRaining() && !wasRaining) {
+            ClientPowerService.notifyActivePower(serverLevel, WeatherSensing.class, (sp, sl) -> {
+                sp.sendOverlayMessage(Component.translatable("art5019sinjustice.dialog.storm.weather_sensing.rain"));
+            });
+        } else if(wasRaining && ! serverLevel.isRaining()) {
+            ClientPowerService.notifyActivePower(serverLevel, WeatherSensing.class, (sp, sl) -> {
+                sp.sendOverlayMessage(Component.translatable("art5019sinjustice.dialog.storm.weather_sensing.clear"));
             });
         }
     }

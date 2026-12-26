@@ -3,6 +3,7 @@ package com.art5019.art5019s_injustice.data.emissors.event;
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.data.emissors.WeatherEmissor;
 import com.art5019.art5019s_injustice.helper.EmissorHelper;
+import com.art5019.art5019s_injustice.powers.ClientPowerService;
 import com.art5019.art5019s_injustice.powers.SuperpowerService;
 import com.art5019.art5019s_injustice.powers.power_types.WeatherSensing;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
@@ -39,8 +40,8 @@ public class EmissorEventHandler {
         ServerLevel serverLevel = event.getServerLevel();
         Emissor emissor = event.getEmissor();
         if(emissor instanceof WeatherEmissor weatherEmissor) {
-            SuperpowerService.notifyPowerTypeUser(serverLevel, WeatherSensing.class, (p,sl) -> {
-                if(p.isCrouching() && p.level().equals(serverLevel)) {
+            ClientPowerService.notifyActivePower(serverLevel, WeatherSensing.class, (p, sl) -> {
+                if(p.level().equals(serverLevel)) {
                     p.sendOverlayMessage(weatherEmissor.getEventDialog());
                 }
             });

@@ -130,6 +130,6 @@ public class AcidRainEmissor extends WeatherEmissor {
 
     @Override
     public Component getEventDialog() {
-        return getEventDialog("acid_rain", ChatFormatting.GREEN);
+        return getEventDialog("acid_rain", ChatFormatting.GREEN, new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
 }

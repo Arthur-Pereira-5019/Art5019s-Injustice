@@ -7,6 +7,7 @@ import com.art5019.art5019s_injustice.powers.power_types.PowerTypeArchetype;
 import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -117,9 +118,9 @@ public class Power {
         throw new RuntimeException(powerType + " shouldn't be usable, show this log to a dev.");
     }
 
-    public boolean canUse(ServerPlayer serverPlayer) {
+    public boolean canUse(Player player) {
         for(Condition c: conditions) {
-            if(!c.shouldUse(serverPlayer)) {
+            if(!c.shouldUse(player)) {
                 return false;
             }
         }

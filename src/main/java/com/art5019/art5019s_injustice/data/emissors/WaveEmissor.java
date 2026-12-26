@@ -193,6 +193,6 @@ public class WaveEmissor extends WeatherEmissor {
 
     @Override
     public Component getEventDialog() {
-        return getEventDialog("blue", ChatFormatting.BLUE);
+        return getEventDialog("wave", ChatFormatting.BLUE,new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
 }

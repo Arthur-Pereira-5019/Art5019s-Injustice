@@ -81,7 +81,6 @@ public abstract class Emissor {
         this.posX = vec3.x;
         this.posY = vec3.y;
         this.posZ = vec3.z;
-        NeoForge.EVENT_BUS.post(new EmissorUpdatedStateEvent(this, serverLevel));
     }
 
     public String getUuid() {

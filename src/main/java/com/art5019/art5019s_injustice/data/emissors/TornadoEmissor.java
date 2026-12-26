@@ -24,10 +24,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.breeze.Breeze;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -100,17 +103,26 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
         BlockPos top = this.getBlockPos().offset(0,vRadius*2,0);
         List<Entity> entities = GeoHelper.getEntitiesAt(top, basicForce * 2, (vRadius+3)*2, serverLevel);
 
-        //Look-and-Feel and block breaking
+        List<BlockState> flavor = new ArrayList<>();
+        for (int i = 0; i < Math.ceil(Math.pow(1.5,tornadoStrength)); i++) {
+            BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) (vRadius+tornadoStrength), middle);
+            if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength) {
+                serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+                flavor.add(serverLevel.getBlockState(tryToBreak));
+                serverLevel.destroyBlock(tryToBreak, true);
+            }
+        }
         for (int i = 0; i < tornadoStrength; i++) {
             serverLevel.sendParticles(CLOUD, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             serverLevel.sendParticles(SMOKE, true, false, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) (vRadius+tornadoStrength), middle);
             if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength) {
-                serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+                serverLevel.sendParticles(new BlockParticleOption(BLOCK,flavor.get(i)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
                 serverLevel.destroyBlock(tryToBreak, true);
             }
             si += i;
         }
+
         if(serverLevel.getGameTime() % 16 == 0) {
             if(serverLevel.getGameTime() % 32 == 0) {
                 serverLevel.playSound(null, x, y, z, BREEZE_IDLE_AIR, SoundSource.WEATHER, 3 + 2 * tornadoStrength, 0);
@@ -159,6 +171,10 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
             blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getTornadoDamage(), (float) (relativeForce*2));
             return true;
         }
+        if(livingEntity instanceof Arrow arrow) {
+            arrow.setOnGround(false);
+            return true;
+        }
         if(livingEntity instanceof ServerPlayer sp) {
             if(SuperpowerService.hasUnlockedPower(sp, WindWithstanding.class)) {
                 return true;
@@ -204,8 +220,12 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
 
     @Override
     public void evolve(int factor, ServerLevel serverLevel) {
-        this.setTornadoStrength(tornadoStrength + factor);
-        this.setExpiryTick(getExpiryTick() + 200L *factor);
+        if(tornadoStrength + factor > 7) {
+            this.setExpiryTick(getExpiryTick() + 400L * factor);
+        } else {
+            this.setTornadoStrength(tornadoStrength + factor);
+            this.setExpiryTick(getExpiryTick() + 200L *factor);
+        }
     }
 
     @Override
@@ -264,6 +284,6 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
 
     @Override
     public Component getEventDialog() {
-        return getEventDialog("tornado", ChatFormatting.DARK_GRAY);
+        return getEventDialog("tornado", ChatFormatting.DARK_GRAY,new Integer[]{(int) tornadoStrength, (int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
 }

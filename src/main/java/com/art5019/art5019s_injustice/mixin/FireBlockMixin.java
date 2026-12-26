@@ -1,6 +1,7 @@
 package com.art5019.art5019s_injustice.mixin;
 
 import com.art5019.art5019s_injustice.data.records.world.ChunkIncendiaryData;
+import com.art5019.art5019s_injustice.powers.ClientPowerService;
 import com.art5019.art5019s_injustice.powers.SuperpowerService;
 import com.art5019.art5019s_injustice.powers.power_types.WeatherSensing;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -35,8 +36,8 @@ public class FireBlockMixin {
                 }
                 chunk.setData(INCENDIARY_DATA_ATTACHMENT, new ChunkIncendiaryData(time, newFireAmount));
                 if(newFireAmount % 15 == 0) {
-                    SuperpowerService.notifyPowerTypeUser(sl, WeatherSensing.class, (p,l) -> {
-                        if(p.level().equals(l) && p.isCrouching()) {
+                    ClientPowerService.notifyActivePower(sl, WeatherSensing.class, (p, l) -> {
+                        if(p.level().equals(l)) {
                             p.sendOverlayMessage(Component.translatable("art5019sinjustice.dialog.storm.weather_sensing.forest_fire",pos.getX(),pos.getY(),pos.getZ()));
                         }
                     });

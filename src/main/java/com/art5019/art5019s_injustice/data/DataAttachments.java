@@ -1,11 +1,13 @@
 package com.art5019.art5019s_injustice.data;
 
+import com.art5019.art5019s_injustice.data.emissors.AcidRainEmissor;
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
 import com.art5019.art5019s_injustice.data.records.skill.PlayerSkill;
 import com.art5019.art5019s_injustice.data.records.world.ChunkIncendiaryData;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -94,9 +96,14 @@ public class DataAttachments {
                     .build()
     );
 
+
+
+    public static final StreamCodec<FriendlyByteBuf, Integer> INTEGER_STREAM_CODEC = StreamCodec.of(FriendlyByteBuf::writeVarInt, FriendlyByteBuf::readVarInt);
+
     public static final Supplier<AttachmentType<Integer>> SUPERPOWER_ID = ATTACHMENT_TYPES.register(
             "power_id", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("superpower_id"))
                     .copyOnDeath()
+                    .sync(INTEGER_STREAM_CODEC)
                     .build()
     );
 

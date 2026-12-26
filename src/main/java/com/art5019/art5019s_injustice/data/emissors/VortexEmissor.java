@@ -216,6 +216,6 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
 
     @Override
     public Component getEventDialog() {
-        return getEventDialog("vortex", ChatFormatting.DARK_BLUE);
+        return getEventDialog("vortex", ChatFormatting.DARK_BLUE,new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
 }

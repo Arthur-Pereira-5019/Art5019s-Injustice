@@ -1,11 +1,11 @@
-package com.art5019.art5019s_injustice.powers.power_types.emissor_summoning;
+package com.art5019.art5019s_injustice.powers.power_types;
 
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import com.art5019.art5019s_injustice.powers.booster.SummonLightningBooster;
-import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,16 +50,16 @@ public class SummonLightning extends SelectablePowerType {
                 radiusBoost = summonLightningBooster.radiusModifier(serverPlayer);
                 powerBoost = summonLightningBooster.lightningPowerModifier(serverPlayer);
             }
-            LightningBolt lightningBolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
             Vec3 collision = GeoHelper.rayCastTillHit(radius+radiusBoost, 0.5F, serverPlayer, serverLevel);
-            if(collision == null) {
+            if(collision == null || !serverLevel.canSeeSky(new BlockPos((int) collision.x, (int) collision.y + 1, (int) collision.z))) {
                 return new CooldownAnswer(0, CooldownType.USE_THIS);
             }
             double x = collision.x;
             double y = collision.y;
             double z = collision.z;
+            LightningBolt lightningBolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
             if(lightningBolt != null) {
-                serverLevel.explode(null, x, y, z, lightningPower+powerBoost, true, Level.ExplosionInteraction.MOB);
+                serverLevel.explode(null, x, y+1, z, lightningPower+powerBoost, true, Level.ExplosionInteraction.MOB);
                 serverLevel.addFreshEntity(lightningBolt);
                 lightningBolt.snapTo(x, y, z, serverLevel.getRandom().nextFloat() * 360.0F, 0.0F);
                 return new CooldownAnswer(0, CooldownType.USE_WRAPPER);

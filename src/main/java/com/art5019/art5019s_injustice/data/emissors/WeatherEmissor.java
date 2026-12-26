@@ -13,7 +13,7 @@ public abstract class WeatherEmissor extends Emissor{
 
     public abstract Component getEventDialog();
 
-    public Component getEventDialog(String name, ChatFormatting chatFormatting) {
-        return Component.translatable("art5019sinjustice.dialog.storm.weather_sensing."+name).withStyle(chatFormatting);
+    public Component getEventDialog(String name, ChatFormatting chatFormatting,Object[] params) {
+        return Component.translatable("art5019sinjustice.dialog.storm.weather_sensing."+name,params).withStyle(chatFormatting);
     }
 }

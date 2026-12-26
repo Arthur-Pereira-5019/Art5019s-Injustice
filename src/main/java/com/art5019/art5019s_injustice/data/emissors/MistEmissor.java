@@ -113,6 +113,6 @@ public class MistEmissor extends WeatherEmissor {
 
     @Override
     public Component getEventDialog() {
-        return getEventDialog("mist", ChatFormatting.GRAY);
+        return getEventDialog("mist", ChatFormatting.GRAY,new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
 }
