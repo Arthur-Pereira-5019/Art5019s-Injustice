@@ -42,7 +42,6 @@ public class FireBlockMixin {
                         }
                     });
                 }
-                System.out.println("Fire spitting monster "+newFireAmount);
             }
         }
         return original.call(level, pos, movedByPiston);

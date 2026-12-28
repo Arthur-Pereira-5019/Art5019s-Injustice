@@ -113,7 +113,6 @@ public class SuperpowerService {
 
     public static boolean hasUnlockedPower(Player p, Class<? extends PowerTypeArchetype> powerType) {
         int superpowerId = p.getData(SUPERPOWER_ID);
-        System.out.println(superpowerId);
         Superpower superpower;
         try {
             superpower = SuperpowerService.getSuperpower(superpowerId);

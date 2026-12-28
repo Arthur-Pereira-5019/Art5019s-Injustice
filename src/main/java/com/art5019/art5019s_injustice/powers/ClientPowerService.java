@@ -39,7 +39,7 @@ public class ClientPowerService {
                     powers.add(pos, updatedCooldown);
                 }
             } else {
-                serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getSecondaryPower().getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.cooldown()/20)));
+                serverPlayer.sendOverlayMessage(Component.translatable(actualPower.getSecondaryPower().getTranslatable()).append(Component.translatable("art5019sinjustice.powers.on_cooldown",targetedPower.secondaryCooldown()/20)));
             }
         } else {
             if(targetedPower.cooldown() == 0) {

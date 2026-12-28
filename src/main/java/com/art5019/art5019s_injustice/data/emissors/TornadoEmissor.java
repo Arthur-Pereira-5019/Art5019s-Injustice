@@ -115,11 +115,7 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
         for (int i = 0; i < tornadoStrength; i++) {
             serverLevel.sendParticles(CLOUD, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             serverLevel.sendParticles(SMOKE, true, false, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-            BlockPos tryToBreak = GeoHelper.randomCoordinates((int) tornadoStrength, (int) (vRadius+tornadoStrength), middle);
-            if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < tornadoStrength) {
-                serverLevel.sendParticles(new BlockParticleOption(BLOCK,flavor.get(i)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-                serverLevel.destroyBlock(tryToBreak, true);
-            }
+            serverLevel.sendParticles(new BlockParticleOption(BLOCK,flavor.get(Math.min(i,flavor.size()-1))), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             si += i;
         }
 
@@ -257,7 +253,7 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
     }
 
     @Override
-    public Pair<Boolean, ? extends Emissor> mergeWith(Mergeable b, ServerLevel serverLevel) {
+    public Pair<MergeResult, ? extends Emissor> mergeWith(Mergeable b, ServerLevel serverLevel) {
         if(b instanceof TornadoEmissor other) {
             if(serverLevel.getRandom().nextFloat() < 0.5) {
                 setTornadoStrength(Math.max(this.tornadoStrength, other.tornadoStrength) + 1);
@@ -265,11 +261,12 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
                 Vec2 newComponents = MathHelper.normalizedVectorSum(getComponents(), other.getComponents());
                 this.setxComponent(newComponents.x);
                 this.setzComponent(newComponents.y);
-                return new Pair<>(true,this);
+                return new Pair<>(MergeResult.MERGED,this);
             }
-            return new Pair<>(true,null);
+            NeoForge.EVENT_BUS.post(new EmissorSelfRemovedEvent(this, serverLevel));
+            return new Pair<>(MergeResult.NULLIFY,null);
         }
-        return new Pair<>(false,null);
+        return new Pair<>(MergeResult.INDEPENDENT,null);
     }
 
     @Override

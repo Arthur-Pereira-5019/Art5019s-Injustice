@@ -26,27 +26,18 @@ import static com.art5019.art5019s_injustice.data.DataAttachments.EMISSORS_ATTAC
 public class EmissorHelper {
     public static void appendEmissor(ServerLevel serverLevel, Emissor emissor) {
         ArrayList<Emissor> emissors = new ArrayList<>(serverLevel.getData(EMISSORS_ATTACHMENT));
-        Pair<Boolean, ? extends Emissor> result = null;
-        boolean merged = false;
+        MergeResult result = MergeResult.INDEPENDENT;
         if(emissor instanceof Mergeable mergeable) {
             Emissor emissorB = nearestEmissor(serverLevel, emissor.getBlockPos(), (int) mergeable.mergeDistance(), emissor.getClass());
             if(emissorB instanceof Mergeable mergeableB && !Objects.equals(emissorB.getUuid(), emissor.getUuid())) {
-                System.out.println("Merged " + emissorB.getUuid() + " with " + emissor.getUuid());
-                result = mergeableB.mergeWith(mergeable, serverLevel);
-                merged = result.getFirst();
+                result = mergeableB.mergeWith(mergeable, serverLevel).getFirst();
             }
         }
-        if(!merged) {
+        if(result == MergeResult.INDEPENDENT) {
             emissors.add(emissor);
-        } else {
-            removeEmissor(result.getSecond(), serverLevel);
-            if (result.getSecond() != null) {
-                final Pair<Boolean, ? extends Emissor> resultF = result;
-                queueServerWork(2, () -> appendEmissor(serverLevel, resultF.getSecond()));
-            }
+            NeoForge.EVENT_BUS.post(new EmissorAppendedEvent(emissor, serverLevel));
         }
         serverLevel.setData(EMISSORS_ATTACHMENT, emissors);
-        NeoForge.EVENT_BUS.post(new EmissorAppendedEvent(emissor, serverLevel));
     }
 
     public static void removeEmissor(Emissor emissor, ServerLevel serverLevel) {

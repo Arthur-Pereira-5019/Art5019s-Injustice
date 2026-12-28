@@ -192,16 +192,17 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
     }
 
     @Override
-    public Pair<Boolean, ? extends Emissor> mergeWith(Mergeable b, ServerLevel serverLevel) {
+    public Pair<MergeResult, ? extends Emissor> mergeWith(Mergeable b, ServerLevel serverLevel) {
         if(b instanceof VortexEmissor other) {
             if(serverLevel.getRandom().nextFloat() < 0.5) {
                 setVortexStrength(Math.max(this.vortexStrength, other.vortexStrength) + 1);
                 this.setExpiryTick(Math.max(this.getExpiryTick(), other.getExpiryTick()) + 400);
-                return new Pair<>(true,this);
+                return new Pair<>(MergeResult.MERGED,this);
             }
-            return new Pair<>(true,null);
+            NeoForge.EVENT_BUS.post(new EmissorSelfRemovedEvent(this, serverLevel));
+            return new Pair<>(MergeResult.NULLIFY,null);
         }
-        return new Pair<>(false,null);
+        return new Pair<>(MergeResult.INDEPENDENT,null);
     }
 
     @Override

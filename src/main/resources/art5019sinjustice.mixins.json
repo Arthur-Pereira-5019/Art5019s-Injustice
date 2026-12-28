@@ -17,6 +17,7 @@
     "requireAnnotations": true
   },
   "client": [
+    "ClientLevelMixin",
     "FogRendererMixin",
     "WeatherEffectRendererMixin"
   ]

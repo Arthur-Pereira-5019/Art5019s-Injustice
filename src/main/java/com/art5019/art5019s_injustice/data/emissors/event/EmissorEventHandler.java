@@ -32,6 +32,7 @@ public class EmissorEventHandler {
     public static void onEmissorUpdate(EmissorSelfRemovedEvent event) {
         ServerLevel serverLevel = event.getServerLevel();
         Emissor emissor = event.getEmissor();
+        System.out.println("folkswagen");
         EmissorHelper.removeEmissor(emissor, serverLevel);
     }
 
