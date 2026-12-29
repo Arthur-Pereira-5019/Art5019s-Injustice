@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
@@ -24,19 +25,24 @@ public class Mist extends MobEffect {
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int tickCount, int amplifier) {
-        return tickCount % 2 == 0; // replace this with whatever check you want
+        return tickCount % 2 == 0;
     }
 
     @Override
     public void onEffectAdded(LivingEntity entity, int amplifier) {
-        AttributeInstance instance = entity.getAttributes().getInstance(FOLLOW_RANGE);
-        if(instance != null) {
-            instance.addTransientModifier(new AttributeModifier(MIST_VIEW_MODIFIER, -16, AttributeModifier.Operation.ADD_VALUE));
-        }
         super.onEffectAdded(entity, amplifier);
     }
 
     @Override
     public void onEffectStarted(LivingEntity entity, int amplifier) {
+        AttributeMap attributeMap = entity.getAttributes();
+        if(attributeMap.hasAttribute(FOLLOW_RANGE)) {
+            AttributeInstance instance = attributeMap.getInstance(FOLLOW_RANGE);
+            double range = attributeMap.getBaseValue(FOLLOW_RANGE);
+            if(instance != null) {
+                instance.addOrUpdateTransientModifier(new AttributeModifier(MIST_VIEW_MODIFIER, -(range-12), AttributeModifier.Operation.ADD_VALUE));
+            }
+            super.onEffectStarted(entity,amplifier);
+        }
     }
 }

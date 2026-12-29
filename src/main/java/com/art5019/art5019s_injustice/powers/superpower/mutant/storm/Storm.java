@@ -33,7 +33,7 @@ public class Storm extends Superpower {
                 6000,
                 null,
                 2);
-        Power summonLightningStrong = new Power(null,
+        Power summonLightningStrong = new Power("art5019sinjustice.superpower.storm.power.summon_strong_lightning",
                 null,
                 new SummonLightning(300, 3, new StormLightningBooster()),
                 null,
@@ -106,7 +106,7 @@ public class Storm extends Superpower {
                 800,
                 null,
                 12);
-        Power superChargeBarrage = new Power(null,
+        Power superChargeBarrage = new Power("art5019sinjustice.superpower.storm.power.super_charge_barrage",
                 null,
                 new WindChargeBarrage(2,30),
                 null,

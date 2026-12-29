@@ -42,11 +42,7 @@ public class EffectExpiresEvent {
         MobEffect effect = event.getEffectInstance().getEffect().value();
         if(effect.equals(MIST_EFFECT.get())) {
             mistEnds(event.getEntity());
-        }
-        if(effect.equals(BLINDNESS.value())) {
-            blindnessDarknessEnds(event.getEntity());
-        }
-        if(effect.equals(DARKNESS.value())) {
+        } else if (effect.equals(BLINDNESS.value()) || effect.equals(DARKNESS.value())) {
             blindnessDarknessEnds(event.getEntity());
         }
     }

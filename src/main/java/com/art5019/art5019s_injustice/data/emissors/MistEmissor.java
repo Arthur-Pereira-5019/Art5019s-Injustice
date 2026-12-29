@@ -72,7 +72,7 @@ public class MistEmissor extends WeatherEmissor {
         if(visualEmissor) {
         serverLevel.sendParticles(CLOUD, false, true, getPosX(), getPosY(), getPosZ(), 16, 4, 4, 4, 0.1);
         }
-        if(serverLevel.getRandom().nextFloat() < 0.03) {
+        if(serverLevel.getGameTime() % 20 == 0) {
             List<Entity> entities = GeoHelper.getEntitiesAt(this.getBlockPos(), mistRange, serverLevel);
             for (Entity entity : entities) {
                 if(entity instanceof LivingEntity livingEntity) {

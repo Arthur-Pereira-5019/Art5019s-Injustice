@@ -72,6 +72,10 @@
   "art5019sinjustice.powertype.revoke_mist.name" : "Revoke Mist",
   "art5019sinjustice.powertype.revoke_cold_zone.name" : "Revoke Cold Zone",
   "art5019sinjustice.powertype.devolve_weather.name" : "Devolve Weather",
+  "art5019sinjustice.powertype.wind_charge_barrage.name" : "Wind Charge Barrage",
+
+  "art5019sinjustice.superpower.storm.power.super_charge_barrage" : "Wind Charge Wave",
+  "art5019sinjustice.superpower.storm.power.summon_strong_lightning" : "Summon Stronger Lightning",
 
 
   "death.attack.art5019sinjustice.air_pressure" : "%1$s couldn't handle the air pressure.",
