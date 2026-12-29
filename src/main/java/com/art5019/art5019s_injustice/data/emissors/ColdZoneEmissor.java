@@ -3,6 +3,7 @@ package com.art5019.art5019s_injustice.data.emissors;
 import com.art5019.art5019s_injustice.data.RangedEmissor;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.powers.helper.FreezingHelper;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -23,7 +24,7 @@ import java.util.UUID;
 
 import static net.minecraft.core.particles.ParticleTypes.*;
 
-public class ColdZoneEmissor extends WeatherEmissor implements RangedEmissor {
+public class ColdZoneEmissor extends WeatherEmissor implements RangedEmissor, Mergeable {
     private int radius;
     private List<Entity> entities = new ArrayList<>();
     public static final MapCodec<ColdZoneEmissor> COLD_ZONE = RecordCodecBuilder.mapCodec(instance ->
@@ -114,5 +115,20 @@ public class ColdZoneEmissor extends WeatherEmissor implements RangedEmissor {
     @Override
     public Component getEventDialog() {
         return getEventDialog("cold_zone", ChatFormatting.AQUA, new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
+    }
+
+    @Override
+    public Pair<MergeResult, ? extends Emissor> mergeWith(Mergeable b, ServerLevel serverLevel) {
+        if(b instanceof ColdZoneEmissor other) {
+            radius = (int) Math.sqrt(2*(this.radius*this.radius+ other.getRadius()*other.getRadius()));
+            this.setExpiryTick((long) (this.getExpiryTick() + other.getExpiryTick() / 1.5));
+            return new Pair<>(MergeResult.MERGED,this);
+        }
+        return new Pair<>(MergeResult.INDEPENDENT,null);
+    }
+
+    @Override
+    public double mergeDistance() {
+        return 40;
     }
 }

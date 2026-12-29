@@ -3,14 +3,12 @@ package com.art5019.art5019s_injustice.data.emissors;
 import com.art5019.art5019s_injustice.data.damage.ModDamageTypes;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
-import com.art5019.art5019s_injustice.helper.MathHelper;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -22,7 +20,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.breeze.Breeze;
-import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -208,11 +205,6 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
     @Override
     public double mergeDistance() {
         return basicForce*2;
-    }
-
-    @Override
-    public boolean optimizedQuery() {
-        return true;
     }
 
     @Override

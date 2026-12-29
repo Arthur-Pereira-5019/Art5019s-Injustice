@@ -1,6 +1,9 @@
 package com.art5019.art5019s_injustice.data.emissors;
 
+import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
+import com.art5019.art5019s_injustice.helper.MathHelper;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -14,6 +17,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec2;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.List;
 import java.util.UUID;
@@ -21,7 +26,7 @@ import java.util.UUID;
 import static com.art5019.art5019s_injustice.effects.Effects.MIST_EFFECT;
 import static net.minecraft.core.particles.ParticleTypes.CLOUD;
 
-public class MistEmissor extends WeatherEmissor {
+public class MistEmissor extends WeatherEmissor implements Mergeable{
     private int mistRange;
     private final boolean visualEmissor;
     public static final MapCodec<MistEmissor> MIST = RecordCodecBuilder.mapCodec(instance ->
@@ -115,4 +120,20 @@ public class MistEmissor extends WeatherEmissor {
     public Component getEventDialog() {
         return getEventDialog("mist", ChatFormatting.GRAY,new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
+
+    @Override
+    public Pair<MergeResult, ? extends Emissor> mergeWith(Mergeable b, ServerLevel serverLevel) {
+        if(b instanceof MistEmissor other) {
+            mistRange = (int) Math.sqrt(2*(this.mistRange*this.mistRange+ other.mistRange*other.getMistRange()));
+            this.setExpiryTick((long) (this.getExpiryTick() + other.getExpiryTick() / 1.5));
+            return new Pair<>(MergeResult.MERGED,this);
+        }
+        return new Pair<>(MergeResult.INDEPENDENT,null);
+    }
+
+    @Override
+    public double mergeDistance() {
+        return 40;
+    }
+
 }

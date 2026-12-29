@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
+import static com.art5019.art5019s_injustice.data.tags.EntityTags.BLIND_TOLERANCE;
 import static net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE;
 
 public class Mist extends MobEffect {
@@ -36,11 +37,11 @@ public class Mist extends MobEffect {
     @Override
     public void onEffectStarted(LivingEntity entity, int amplifier) {
         AttributeMap attributeMap = entity.getAttributes();
-        if(attributeMap.hasAttribute(FOLLOW_RANGE)) {
+        if(attributeMap.hasAttribute(FOLLOW_RANGE) && !entity.is(BLIND_TOLERANCE)) {
             AttributeInstance instance = attributeMap.getInstance(FOLLOW_RANGE);
             double range = attributeMap.getBaseValue(FOLLOW_RANGE);
             if(instance != null) {
-                instance.addOrUpdateTransientModifier(new AttributeModifier(MIST_VIEW_MODIFIER, -(range-12), AttributeModifier.Operation.ADD_VALUE));
+                instance.addOrUpdateTransientModifier(new AttributeModifier(MIST_VIEW_MODIFIER, -(range-10), AttributeModifier.Operation.ADD_VALUE));
             }
             super.onEffectStarted(entity,amplifier);
         }

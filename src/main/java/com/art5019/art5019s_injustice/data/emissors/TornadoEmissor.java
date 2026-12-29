@@ -275,11 +275,6 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
     }
 
     @Override
-    public boolean optimizedQuery() {
-        return true;
-    }
-
-    @Override
     public Component getEventDialog() {
         return getEventDialog("tornado", ChatFormatting.DARK_GRAY,new Integer[]{(int) tornadoStrength, (int) getPosX(),(int)getPosY(),(int)getPosZ()});
     }
