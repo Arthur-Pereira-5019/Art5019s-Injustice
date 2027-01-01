@@ -2,6 +2,7 @@ package com.art5019.art5019s_injustice.data.emissors;
 
 import com.art5019.art5019s_injustice.data.damage.ModDamageTypes;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
+import com.art5019.art5019s_injustice.entity.ai.AvoidBlockPosGoal;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
@@ -18,8 +19,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.breeze.Breeze;
+import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -27,8 +34,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static net.minecraft.core.particles.ParticleTypes.*;
-import static net.minecraft.sounds.SoundEvents.BAT_TAKEOFF;
-import static net.minecraft.sounds.SoundEvents.BREEZE_IDLE_AIR;
+import static net.minecraft.sounds.SoundEvents.*;
 import static net.minecraft.world.level.block.Blocks.WATER;
 
 public class VortexEmissor extends WeatherEmissor implements Mergeable {
@@ -92,27 +98,19 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
             }
             serverLevel.sendParticles(BUBBLE, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             serverLevel.sendParticles(UNDERWATER, true, true, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-            /*BlockPos tryToBreak = GeoHelper.randomCoordinates((int) vortexStrength, (int) (vRadius+ vortexStrength), middle);
-            if (serverLevel.getBlockState(tryToBreak).getDestroySpeed(serverLevel, tryToBreak) < vortexStrength) {
-                serverLevel.sendParticles(new BlockParticleOption(BLOCK,serverLevel.getBlockState(tryToBreak)), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-                serverLevel.destroyBlock(tryToBreak, true);
-            }*/
             si += i;
         }
         if(serverLevel.getGameTime() % 16 == 0) {
-            if(serverLevel.getGameTime() % 32 == 0) {
-                serverLevel.playSound(null, x, y, z, BREEZE_IDLE_AIR, SoundSource.WEATHER, 3 + 2 * vortexStrength, 0);
+            if(serverLevel.getGameTime() % 24 == 0) {
+                serverLevel.playSound(null, x, y, z, BUCKET_FILL, SoundSource.WEATHER,1+vortexStrength, 0);
             }
-            serverLevel.playSound(null, x,y,z, BAT_TAKEOFF, SoundSource.WEATHER, 3+2* vortexStrength,0);
         }
 
         //Entity-handling
         for (Entity e : entities) {
-            if(e.isInWater()) {
-                applyMovement(e, serverLevel);
-                if (e instanceof ServerPlayer serverPlayer) {
-                    serverPlayer.hurtMarked = true;
-                }
+            applyMovement(e, serverLevel);
+            if (e instanceof ServerPlayer serverPlayer) {
+                serverPlayer.hurtMarked = true;
             }
         }
     }
@@ -123,23 +121,21 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
     }
 
     public void setVortexStrength(float vortexStrength) {
-        basicForce = vortexStrength *3;
+        basicForce = vortexStrength * 2.3;
         this.vortexStrength = vortexStrength;
     }
 
     /**
-     * @return true if it shouldn't be further affected by the tornado.
+     * @return true if it shouldn't be further affected by the vortex.
      */
-    private boolean specialInteraction(Entity livingEntity, double relativeForce) {
-        if(livingEntity instanceof Breeze) {
-            return true;
+    private boolean specialInteraction(Entity entity, double relativeForce) {
+        if(entity instanceof PathfinderMob mob) {
+            mob.goalSelector.addGoal(1, new AvoidBlockPosGoal(mob, 1.1,30,getBlockPos(),1.05));
         }
-        if(livingEntity instanceof Blaze blaze) {
-            blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getTornadoDamage(), (float) (relativeForce*2));
-            return true;
+        if(entity.isInWater()) {
+            return false;
         }
-        //if(livingEntity)
-        return false;
+        return true;
     }
 
     public void applyMovement(Entity e, ServerLevel serverLevel) {
@@ -147,7 +143,6 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
         Vec3 b = this.getVec3();
         double distance = GeoHelper.horizontalDistance(a, b)+0.1;
         double relativeForce = Math.max((basicForce- distance/2)/40, 0.0);
-
         if(specialInteraction(e, relativeForce)) {
             return;
         }
@@ -160,7 +155,7 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
         Vec3 vecna = new Vec3(deltaMovementX, -relativeForce, deltaMovementZ);
         e.addDeltaMovement(vecna);
         if(serverLevel.getRandom().nextFloat() < 0.1) {
-            e.hurtServer(serverLevel, ModDamageTypes.getTornadoDamage(), (float) (relativeForce*20));
+            e.hurtServer(serverLevel, ModDamageTypes.getWaterPressureDamageSource(), (float) (relativeForce*20));
         }
     }
 
@@ -210,5 +205,23 @@ public class VortexEmissor extends WeatherEmissor implements Mergeable {
     @Override
     public Component getEventDialog() {
         return getEventDialog("vortex", ChatFormatting.DARK_BLUE,new Integer[]{(int) getPosX(),(int)getPosY(),(int)getPosZ()});
+    }
+
+    /**
+     * Assuming it's attempted to place on a continuous column of water, this method returns which
+     * powers actually make sense for the Vortex to have given the height;
+     */
+    public static int calculateStartingPower(ServerLevel serverLevel, BlockPos pos, float capStrength) {
+        int p = 0;
+        int x = pos.getX();
+        int y = pos.getY();
+        int z = pos.getZ();
+        for (int i = 0; i < capStrength; i++) {
+            if(!serverLevel.getBlockState(new BlockPos(x, y + 4*i, z)).is(WATER)) {
+                break;
+            }
+            p = i;
+        }
+        return p;
     }
 }

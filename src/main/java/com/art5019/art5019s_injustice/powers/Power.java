@@ -2,9 +2,9 @@ package com.art5019.art5019s_injustice.powers;
 
 import com.art5019.art5019s_injustice.powers.conditions.Condition;
 import com.art5019.art5019s_injustice.powers.conditions.ConditionAlways;
-import com.art5019.art5019s_injustice.powers.power_types.PassivePowerType;
-import com.art5019.art5019s_injustice.powers.power_types.PowerTypeArchetype;
-import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.PassivePowerType;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.PowerTypeArchetype;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.SelectablePowerType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;

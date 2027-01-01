@@ -1,14 +1,11 @@
 package com.art5019.art5019s_injustice.powers;
 
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
-import com.art5019.art5019s_injustice.powers.power_types.PowerTypeArchetype;
-import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
-import com.art5019.art5019s_injustice.powers.power_types.ToggleablePower;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.SelectablePowerType;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;

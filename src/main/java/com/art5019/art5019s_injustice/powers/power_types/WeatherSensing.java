@@ -1,6 +1,6 @@
 package com.art5019.art5019s_injustice.powers.power_types;
 
-import net.minecraft.resources.Identifier;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.ToggleablePower;
 
 public class WeatherSensing extends ToggleablePower {
     public WeatherSensing(String name) {

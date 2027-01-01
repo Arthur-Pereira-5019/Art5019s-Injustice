@@ -4,6 +4,7 @@ import com.art5019.art5019s_injustice.data.common.TextDecoration;
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
 import com.art5019.art5019s_injustice.powers.Power;
 import com.art5019.art5019s_injustice.powers.power_types.*;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.MultiPower;
 import com.art5019.art5019s_injustice.powers.power_types.emissor_summoning.*;
 import com.art5019.art5019s_injustice.powers.power_types.resistances.ColdResistance;
 import com.art5019.art5019s_injustice.powers.power_types.resistances.WindWithstanding;
@@ -19,7 +20,9 @@ public class Storm extends Superpower {
         List<Power> powers = new ArrayList<>();
         Power revokeTornado = new Power(null,
                 null,
-                new RevokeTornado(300, 8),
+                new MultiPower("revoke_multi_vortex",
+                        new RevokeTornado(300,8),
+                        new RevokeVortex(300,8)),
                 null,
                 null,
                 1200,
@@ -125,7 +128,7 @@ public class Storm extends Superpower {
         Power windWithstand = new Power(null, 15, new WindWithstanding(3));
         Power levitation = new Power(null,
                 null,
-                new LevitationPower(),
+                new FlightPower(),
                 null,
                 null,
                 800,

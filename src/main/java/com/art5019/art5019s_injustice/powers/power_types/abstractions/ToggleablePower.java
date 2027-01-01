@@ -1,4 +1,4 @@
-package com.art5019.art5019s_injustice.powers.power_types;
+package com.art5019.art5019s_injustice.powers.power_types.abstractions;
 
 import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;

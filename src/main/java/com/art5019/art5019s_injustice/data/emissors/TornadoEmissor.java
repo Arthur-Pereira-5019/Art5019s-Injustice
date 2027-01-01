@@ -2,6 +2,7 @@ package com.art5019.art5019s_injustice.data.emissors;
 
 import com.art5019.art5019s_injustice.data.damage.ModDamageTypes;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
+import com.art5019.art5019s_injustice.entity.ai.AvoidBlockPosGoal;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.helper.MathHelper;
 import com.art5019.art5019s_injustice.powers.SuperpowerService;
@@ -22,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
@@ -115,7 +117,9 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
         for (int i = 0; i < tornadoStrength; i++) {
             serverLevel.sendParticles(CLOUD, true, true, x, y + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
             serverLevel.sendParticles(SMOKE, true, false, x, y + 3 * i + si, z, 2 + i, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
-            serverLevel.sendParticles(new BlockParticleOption(BLOCK,flavor.get(Math.min(i,flavor.size()-1))), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+            if(!flavor.isEmpty()) {
+                serverLevel.sendParticles(new BlockParticleOption(BLOCK,flavor.get(Math.min(i,flavor.size()-1))), true, true, x, y + 0 + 3 * i + si, z, 8 + i * 6, 0.1 + i * 0.8, 0.1 + i, 0.1 + i * 0.8, (double) i / 20);
+            }
             si += i;
         }
 
@@ -123,7 +127,7 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
             if(serverLevel.getGameTime() % 32 == 0) {
                 serverLevel.playSound(null, x, y, z, BREEZE_IDLE_AIR, SoundSource.WEATHER, 3 + 2 * tornadoStrength, 0);
             }
-            serverLevel.playSound(null, x,y,z, BAT_TAKEOFF, SoundSource.WEATHER, 3+2*tornadoStrength,0);
+            serverLevel.playSound(null, x,y,z, BAT_TAKEOFF, SoundSource.WEATHER, 1+2*tornadoStrength,0);
         }
 
         //Entity-handling
@@ -160,11 +164,14 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
      * @return true if it shouldn't be further affected by the tornado.
      */
     private boolean specialInteraction(Entity livingEntity, double relativeForce) {
+        if(livingEntity instanceof PathfinderMob mob) {
+            mob.goalSelector.addGoal(1, new AvoidBlockPosGoal(mob, 1.1,50,getBlockPos(),1.05));
+        }
         if(livingEntity instanceof Breeze) {
             return true;
         }
         if(livingEntity instanceof Blaze blaze) {
-            blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getTornadoDamage(), (float) (relativeForce*2));
+            blaze.hurtServer((ServerLevel) livingEntity.level(), ModDamageTypes.getAirPressureDamageSource(), (float) (relativeForce*2));
             return true;
         }
         if(livingEntity instanceof Arrow arrow) {
@@ -200,7 +207,7 @@ public class TornadoEmissor extends WeatherEmissor implements Mergeable {
         Vec3 vecna = new Vec3(deltaMovementX, relativeForce,deltaMovementZ);
         e.addDeltaMovement(vecna);
         if(serverLevel.getRandom().nextFloat() < 0.1) {
-            e.hurtServer(serverLevel, ModDamageTypes.getTornadoDamage(), (float) (relativeForce*20));
+            e.hurtServer(serverLevel, ModDamageTypes.getAirPressureDamageSource(), (float) (relativeForce*20));
         }
     }
 

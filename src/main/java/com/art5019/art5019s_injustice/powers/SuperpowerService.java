@@ -1,9 +1,8 @@
 package com.art5019.art5019s_injustice.powers;
 
 import com.art5019.art5019s_injustice.data.records.power.ClientPower;
-import com.art5019.art5019s_injustice.powers.power_types.PowerTypeArchetype;
-import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
-import com.art5019.art5019s_injustice.powers.power_types.TickablePassivePowerType;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.PowerTypeArchetype;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.TickablePassivePowerType;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
 import com.art5019.art5019s_injustice.powers.superpower.SuperpowerGroup;
 import com.art5019.art5019s_injustice.powers.superpower.UndeterminedSuperpower;
@@ -15,7 +14,6 @@ import com.art5019.art5019s_injustice.powers.superpower.mutant.cyclops.Cyclops;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.shadowcat.Shadowcat;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.storm.Storm;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.wolverine.Wolverine;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +24,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;

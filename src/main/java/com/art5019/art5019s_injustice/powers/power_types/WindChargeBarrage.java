@@ -4,6 +4,7 @@ import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.EmptyPowerBooster;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.SelectablePowerType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

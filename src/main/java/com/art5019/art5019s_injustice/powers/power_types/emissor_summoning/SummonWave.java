@@ -6,7 +6,7 @@ import com.art5019.art5019s_injustice.powers.CooldownAnswer;
 import com.art5019.art5019s_injustice.powers.CooldownType;
 import com.art5019.art5019s_injustice.powers.booster.PowerTypeBooster;
 import com.art5019.art5019s_injustice.powers.booster.SummonTornadoBooster;
-import com.art5019.art5019s_injustice.powers.power_types.SelectablePowerType;
+import com.art5019.art5019s_injustice.powers.power_types.abstractions.SelectablePowerType;
 import com.art5019.art5019s_injustice.powers.superpower.mutant.storm.StormTornadoBooster;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;

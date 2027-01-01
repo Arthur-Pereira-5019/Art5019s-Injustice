@@ -5,6 +5,7 @@ import com.art5019.art5019s_injustice.network.packets.PlayerUsesPowerPacket;
 import com.art5019.art5019s_injustice.network.packets.SkillGainXpPacket;
 import com.art5019.art5019s_injustice.network.packets.SkillLevelUpPacket;
 import com.art5019.art5019s_injustice.powers.ClientPowerService;
+import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -29,6 +30,10 @@ public class ServerPayloadHandler {
         if(player instanceof ServerPlayer serverPlayer) {
             ClientPowerService.attemptPowerShift(serverPlayer, data.deltaY());
         }
+    }
+
+    public static void handlePlayerInput(ServerboundPlayerInputPacket packet) {
+
     }
 
 }

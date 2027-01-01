@@ -8,25 +8,32 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.LevelAccessor;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
-import static net.minecraft.world.damagesource.DamageTypes.GENERIC;
 
 public class ModDamageTypes {
-    public static final ResourceKey<DamageType> PRESSURE_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(MODID, "air_pressure"));
+    public static final ResourceKey<DamageType> AIR_PRESSURE_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(MODID, "air_pressure"));
+    public static final ResourceKey<DamageType> WATER_PRESSURE_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(MODID, "water_pressure"));
     public static final ResourceKey<DamageType> ACID_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(MODID, "acid"));
 
-    private static DamageSource TORNADO_DAMAGE;
-    private static DamageSource ACID_RAIN_DAMAGE;
+    private static DamageSource AIR_PRESSURE_DAMAGE_SOURCE;
+    private static DamageSource ACID_RAIN_DAMAGE_SOURCE;
+    private static DamageSource WATER_PRESSURE_DAMAGE_SOURCE;
 
     public static void bootstrap(LevelAccessor levelAccessor) {
-         TORNADO_DAMAGE = new DamageSource(levelAccessor.holderLookup(Registries.DAMAGE_TYPE).getOrThrow(PRESSURE_DAMAGE));
-         ACID_RAIN_DAMAGE = new DamageSource(levelAccessor.holderLookup(Registries.DAMAGE_TYPE).getOrThrow(ACID_DAMAGE));
+         AIR_PRESSURE_DAMAGE_SOURCE = new DamageSource(levelAccessor.holderLookup(Registries.DAMAGE_TYPE).getOrThrow(AIR_PRESSURE_DAMAGE));
+         ACID_RAIN_DAMAGE_SOURCE = new DamageSource(levelAccessor.holderLookup(Registries.DAMAGE_TYPE).getOrThrow(ACID_DAMAGE));
+         WATER_PRESSURE_DAMAGE_SOURCE = new DamageSource(levelAccessor.holderLookup(Registries.DAMAGE_TYPE).getOrThrow(WATER_PRESSURE_DAMAGE));
     }
 
-    public static DamageSource getTornadoDamage() {
-        return TORNADO_DAMAGE;
+    public static DamageSource getAirPressureDamageSource() {
+        return AIR_PRESSURE_DAMAGE_SOURCE;
     }
 
     public static DamageSource getAcidDamage() {
-        return ACID_RAIN_DAMAGE;
+        return ACID_RAIN_DAMAGE_SOURCE;
+    }
+
+
+    public static DamageSource getWaterPressureDamageSource() {
+        return WATER_PRESSURE_DAMAGE_SOURCE;
     }
 }

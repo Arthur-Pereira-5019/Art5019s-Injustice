@@ -6,8 +6,6 @@ import net.minecraft.resources.Identifier;
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 
 public class RevokeTornado extends RevokeEmissor {
-    private int searchRadius;
-    private int radius;
     public RevokeTornado(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int searchRadius, int radius) {
         super(defaultTranslatable, defaultIconSource, defaultDescription, searchRadius, radius, TornadoEmissor.class);
     }
