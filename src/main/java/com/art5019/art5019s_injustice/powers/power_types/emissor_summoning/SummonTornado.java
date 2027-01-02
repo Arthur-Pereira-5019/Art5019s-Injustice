@@ -21,26 +21,16 @@ import static net.minecraft.world.level.block.Blocks.WATER;
 
 public class SummonTornado extends SelectablePowerType {
     private int tornadoDuration;
-    private float
-            tornadoStrength;
+    private float tornadoStrength;
     private boolean canBeVortex;
     private SummonTornadoBooster booster;
 
     public SummonTornado(int tornadoDuration, float tornadoStrength, SummonTornadoBooster booster, boolean canBeVortex) {
-        super("art5019sinjustice.powertype.summon_tornado.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_tornado.description");
+        super("summon_tornado");
         this.tornadoDuration = tornadoDuration;
         this.tornadoStrength = tornadoStrength;
         this.booster = booster;
         this.canBeVortex = canBeVortex;
-    }
-
-    public SummonTornado(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int tornadoDuration, float tornadoStrength, SummonTornadoBooster booster) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.tornadoDuration = tornadoDuration;
-        this.tornadoStrength = tornadoStrength;
-        this.booster = booster;
     }
 
     @Override
@@ -52,12 +42,15 @@ public class SummonTornado extends SelectablePowerType {
             }
             BlockPos hit = new BlockPos((int) collision.x, (int) collision.y, (int) collision.z);
             if(serverLevel.getBlockState(hit).is(WATER)) {
-                for (int i = 0; i < 60; i++) {
-                    if(!serverLevel.getBlockState(hit.offset(0,-i,0)).is(WATER)) {
-                        EmissorHelper.appendVortex(serverLevel, hit.offset(0,-i+1,0), tornadoDuration, calculateStartingPower(serverLevel, hit.offset(0,-i+1,0), tornadoStrength + booster.strengthModifier(serverPlayer)));
-                        break;
+                if(canBeVortex) {
+                    for (int i = 0; i < 60; i++) {
+                        if(!serverLevel.getBlockState(hit.offset(0,-i,0)).is(WATER)) {
+                            EmissorHelper.appendVortex(serverLevel, hit.offset(0,-i+1,0), tornadoDuration, calculateStartingPower(serverLevel, hit.offset(0,-i+1,0), tornadoStrength + booster.strengthModifier(serverPlayer)));
+                            break;
+                        }
                     }
                 }
+
             } else {
                 EmissorHelper.appendTornado(serverLevel, hit, tornadoDuration, tornadoStrength + booster.strengthModifier(serverPlayer), serverPlayer.yHeadRot);
             }

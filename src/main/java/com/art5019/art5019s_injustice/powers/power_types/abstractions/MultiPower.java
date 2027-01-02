@@ -12,11 +12,6 @@ import java.util.List;
 public class MultiPower extends SelectablePowerType {
     private List<? extends SelectablePowerType> powerList = new ArrayList<>();
 
-    public MultiPower(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, SelectablePowerType... powerList) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.powerList = List.of(powerList);
-    }
-
     public MultiPower(String name, SelectablePowerType... powerList) {
         super(name);
         this.powerList = List.of(powerList);

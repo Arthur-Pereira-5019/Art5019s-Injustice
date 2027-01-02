@@ -21,15 +21,8 @@ public class DevolveWeather extends SelectablePowerType {
     private int radius;
     private final Class<? extends Emissor> searchFor;
 
-    public DevolveWeather(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int searchRadius, int radius, Class<? extends Emissor> searchFor) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.searchRadius = searchRadius;
-        this.radius = radius;
-        this.searchFor = searchFor;
-    }
-
     public DevolveWeather(int searchRadius, int radius, Class<? extends Emissor> searchFor) {
-        super("art5019sinjustice.powertype.devolve_weather.name", Identifier.fromNamespaceAndPath(MODID,""), "art5019sinjustice.powertype.revoke_tornado.description");
+        super("devolve_weather");
         this.searchRadius = searchRadius;
         this.radius = radius;
         this.searchFor = searchFor;

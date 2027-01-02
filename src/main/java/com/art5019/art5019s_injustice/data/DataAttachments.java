@@ -21,6 +21,7 @@ import java.util.function.Supplier;
 
 import static com.art5019.art5019s_injustice.Art5019sInjustice.ATTACHMENT_TYPES;
 import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
+import static com.art5019.art5019s_injustice.data.records.power.ClientPower.CLIENT_POWER_STREAM;
 import static com.art5019.art5019s_injustice.registries.Registries.*;
 
 @Mod(MODID)
@@ -76,7 +77,10 @@ public class DataAttachments {
 
     public static final Supplier<AttachmentType<List<ClientPower>>> CLIENT_POWER = ATTACHMENT_TYPES.register(
             "client_power", () -> AttachmentType.builder((Supplier<List<ClientPower>>) ArrayList::new).
-                    serialize(CLIENT_POWERS.fieldOf("client_power")).copyOnDeath().build()
+                    serialize(CLIENT_POWERS.fieldOf("client_power"))
+                    .copyOnDeath()
+                    .sync(CLIENT_POWER_STREAM.apply(ByteBufCodecs.list()))
+                    .build()
     );
 
     public static final Supplier<AttachmentType<List<PlayerSkill>>> SKILL = ATTACHMENT_TYPES.register(
@@ -123,6 +127,7 @@ public class DataAttachments {
     public static final Supplier<AttachmentType<Integer>> POWER_LIST_POS = ATTACHMENT_TYPES.register(
             "power_list_pos", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("power_list_pos"))
                     .copyOnDeath()
+                    .sync(INTEGER_STREAM_CODEC)
                     .build()
     );
 

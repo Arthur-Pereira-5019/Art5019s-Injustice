@@ -25,21 +25,11 @@ public class SummonWave extends SelectablePowerType {
     private int waveDuration;
 
     public SummonWave(int waveDuration, float waveSpeed, float waveStrength, SummonTornadoBooster booster) {
-        super("art5019sinjustice.powertype.summon_wave.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_wave.description");
+        super("summon_wave");
         this.booster = booster;
         this.waveDuration = waveDuration;
         this.waveStrength = waveStrength;
         this.waveSpeed = waveSpeed;
-    }
-
-    public SummonWave(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int waveDuration, float waveSpeed, float waveStrength, SummonTornadoBooster booster) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.waveDuration = waveDuration;
-        this.waveStrength = waveStrength;
-        this.waveSpeed = waveSpeed;
-        this.booster = booster;
     }
 
     @Override

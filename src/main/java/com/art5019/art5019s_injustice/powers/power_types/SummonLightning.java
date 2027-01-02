@@ -26,20 +26,11 @@ public class SummonLightning extends SelectablePowerType {
     private SummonLightningBooster summonLightningBooster;
 
 
-    public SummonLightning(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int radius, int lightningPower, @Nullable SummonLightningBooster summonLightningBooster) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.radius = radius;
-        this.lightningPower = lightningPower;
-        this.summonLightningBooster = summonLightningBooster;
-    }
-
     public SummonLightning(int radius, int lightningPower, @Nullable SummonLightningBooster summonLightningBooster) {
         this.lightningPower = lightningPower;
         this.radius = radius;
         this.summonLightningBooster = summonLightningBooster;
-        super("art5019sinjustice.powertype.summon_lightning.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_lightning.description");
+        super("summon_lightning");
     }
 
     @Override

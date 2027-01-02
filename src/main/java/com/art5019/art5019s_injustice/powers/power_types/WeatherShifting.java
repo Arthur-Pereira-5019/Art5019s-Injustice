@@ -14,16 +14,9 @@ import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 public class WeatherShifting extends SelectablePowerType {
     private final int shift;
 
-    public WeatherShifting(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int shift) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.shift = shift;
-    }
-
     public WeatherShifting(int shift) {
         this.shift = shift;
-        super("art5019sinjustice.powertype.weather_shifting.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.weather_shifting.description");
+        super("weather_shifting");
     }
 
     @Override

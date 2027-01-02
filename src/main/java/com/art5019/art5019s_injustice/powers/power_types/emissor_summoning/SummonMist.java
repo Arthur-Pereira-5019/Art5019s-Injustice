@@ -22,15 +22,9 @@ public class SummonMist extends SelectablePowerType {
     public SummonMist(int mistDuration, int mistRange) {
         this.mistDuration = mistDuration;
         this.mistRange = mistRange;
-        super("art5019sinjustice.powertype.summon_mist.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_mist.description");
+        super("summon_mist");
     }
 
-    public SummonMist(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int mistDuration) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.mistDuration = mistDuration;
-    }
 
     @Override
     public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {

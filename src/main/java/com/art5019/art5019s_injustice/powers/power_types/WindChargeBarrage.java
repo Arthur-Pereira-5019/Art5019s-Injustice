@@ -21,16 +21,10 @@ public class WindChargeBarrage extends SelectablePowerType {
     private int cadency;
     private int duration;
 
-    public WindChargeBarrage(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int cadency, int duration) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-    }
-
     public WindChargeBarrage(int cadency, int duration) {
         this.cadency = cadency;
         this.duration = duration;
-        super("art5019sinjustice.powertype.wind_charge_barrage.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.wind_charge_barrage.description");
+        super("wind_charge_barrage",Identifier.fromNamespaceAndPath("minecraft","textures/item/"));
     }
 
     @Override

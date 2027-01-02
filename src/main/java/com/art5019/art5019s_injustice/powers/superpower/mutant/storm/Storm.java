@@ -10,10 +10,13 @@ import com.art5019.art5019s_injustice.powers.power_types.emissor_summoning.*;
 import com.art5019.art5019s_injustice.powers.power_types.resistances.ColdResistance;
 import com.art5019.art5019s_injustice.powers.power_types.resistances.WindWithstanding;
 import com.art5019.art5019s_injustice.powers.superpower.Superpower;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.art5019.art5019s_injustice.Art5019sInjustice.MODID;
 
 public class Storm extends Superpower {
     private static Storm storm;
@@ -40,7 +43,7 @@ public class Storm extends Superpower {
         Power summonLightningStrong = new Power("art5019sinjustice.superpower.storm.power.summon_strong_lightning",
                 null,
                 new SummonLightning(300, 3, new StormLightningBooster()),
-                null,
+                Identifier.fromNamespaceAndPath(MODID,"textures/gui/power_icons/summon_stronger_lightning.png"),
                 null,
                 3200,
                 null,
@@ -74,7 +77,7 @@ public class Storm extends Superpower {
         Power reduceWeather = new Power(null,
                 null,
                 new WeatherShifting(-1),
-                null,
+                Identifier.fromNamespaceAndPath(MODID,"textures/gui/power_icons/weather_shifting_2.png"),
                 null,
                 3600,
                 null,

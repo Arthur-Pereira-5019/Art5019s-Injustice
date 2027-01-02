@@ -18,11 +18,11 @@ public class RevokeEmissor extends SelectablePowerType {
     private int searchRadius;
     private int radius;
     private final Class<? extends Emissor> searchFor;
-    public RevokeEmissor(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int searchRadius, int radius, Class<? extends Emissor> searchFor) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.searchRadius = searchRadius;
+    public RevokeEmissor(String name, int radius, Class<? extends Emissor> searchFor, int searchRadius) {
+        super(name);
         this.radius = radius;
         this.searchFor = searchFor;
+        this.searchRadius = searchRadius;
     }
 
     public int getRadius() {

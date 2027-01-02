@@ -22,15 +22,8 @@ public class EnhanceWeather extends SelectablePowerType {
     private int radius;
     private final Class<? extends Emissor> searchFor;
 
-    public EnhanceWeather(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int searchRadius, int radius, Class<? extends Emissor> searchFor) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.searchRadius = searchRadius;
-        this.radius = radius;
-        this.searchFor = searchFor;
-    }
-
     public EnhanceWeather(int searchRadius, int radius, Class<? extends Emissor> searchFor) {
-        super("art5019sinjustice.powertype.enhance_weather.name", Identifier.fromNamespaceAndPath(MODID,""), "art5019sinjustice.powertype.revoke_tornado.description");
+        super("enhance_weather");
         this.searchRadius = searchRadius;
         this.radius = radius;
         this.searchFor = searchFor;

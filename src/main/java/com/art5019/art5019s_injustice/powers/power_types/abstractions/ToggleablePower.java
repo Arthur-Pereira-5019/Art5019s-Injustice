@@ -7,10 +7,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public class ToggleablePower extends SelectablePowerType{
-    public ToggleablePower(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-    }
-
     public ToggleablePower(String name) {
         super(name);
     }

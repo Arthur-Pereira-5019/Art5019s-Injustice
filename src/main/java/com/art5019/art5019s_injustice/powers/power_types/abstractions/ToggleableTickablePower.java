@@ -4,10 +4,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public abstract class ToggleableTickablePower extends ToggleablePower {
-    private int duration;
-
-    public ToggleableTickablePower(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
+    public ToggleableTickablePower(String name) {
+        super(name);
     }
 
     public abstract void tick(ServerPlayer serverPlayer);

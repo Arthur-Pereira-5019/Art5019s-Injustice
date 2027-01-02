@@ -4,9 +4,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public abstract class TickablePassivePowerType extends PassivePowerType{
-    public TickablePassivePowerType(String defaultTranslatable, String defaultDescription, Identifier defaultIconSource) {
-        super(defaultTranslatable, defaultDescription, defaultIconSource);
+    public TickablePassivePowerType(String name) {
+        super(name);
     }
-    
+
     public abstract void tick(ServerPlayer serverPlayer);
 }

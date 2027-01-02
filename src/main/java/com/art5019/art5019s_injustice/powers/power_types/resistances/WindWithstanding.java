@@ -10,14 +10,7 @@ public class WindWithstanding extends PassivePowerType {
 
     public WindWithstanding(int intensity) {
         this.intensity = intensity;
-        super("art5019sinjustice.powertype.wind_withstanding.name",
-                "art5019sinjustice.powertype.wind_withstanding.description",
-        Identifier.fromNamespaceAndPath(MODID,""));
-    }
-
-    public WindWithstanding(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int intensity) {
-        super(defaultTranslatable, defaultDescription, defaultIconSource);
-        this.intensity = intensity;
+        super("wind_withstanding");
     }
 
     public int getIntensity() {

@@ -22,16 +22,9 @@ public class SummonColdZone extends SelectablePowerType {
     public SummonColdZone(int zoneDuration, int zoneRadius) {
         this.zoneDuration = zoneDuration;
         this.zoneRadius = zoneRadius;
-        super("art5019sinjustice.powertype.summon_cold_zone.name",
-                Identifier.fromNamespaceAndPath(MODID,""),
-                "art5019sinjustice.powertype.summon_cold_zone.description");
+        super("summon_cold_zone");
     }
 
-    public SummonColdZone(String defaultTranslatable, Identifier defaultIconSource, String defaultDescription, int zoneDuration, int zoneRadius) {
-        super(defaultTranslatable, defaultIconSource, defaultDescription);
-        this.zoneDuration = zoneDuration;
-        this.zoneRadius = zoneRadius;
-    }
 
     @Override
     public CooldownAnswer use(ServerPlayer serverPlayer, boolean alreadyActive) {

@@ -146,4 +146,8 @@ public class Power {
     public PowerTypeArchetype getPowerType() {
         return powerType;
     }
+
+    public Identifier getIconSource() {
+        return iconSource;
+    }
 }
