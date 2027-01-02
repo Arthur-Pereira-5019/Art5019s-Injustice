@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 
 import static com.art5019.art5019s_injustice.common.event.ServerLevelTick.queueServerWork;
@@ -146,6 +147,13 @@ public class EmissorHelper {
             }
         }
         return false;
+    }
+
+    public static boolean removeEmissorIf(ServerLevel serverLevel, Predicate<Emissor> predicate) {
+        ArrayList<Emissor> emissors = new ArrayList<>(serverLevel.getData(EMISSORS_ATTACHMENT));
+        boolean removed = emissors.removeIf(predicate);
+        serverLevel.setData(EMISSORS_ATTACHMENT, emissors);
+        return removed;
     }
 
     public static List<? extends Emissor> filterEmissorsAt(ArrayList<Emissor> emissors, BlockPos blockPos, int radius, Class<? extends Emissor> type) {

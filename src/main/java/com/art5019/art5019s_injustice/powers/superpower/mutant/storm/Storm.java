@@ -2,6 +2,7 @@ package com.art5019.art5019s_injustice.powers.superpower.mutant.storm;
 
 import com.art5019.art5019s_injustice.data.common.TextDecoration;
 import com.art5019.art5019s_injustice.data.emissors.Emissor;
+import com.art5019.art5019s_injustice.data.emissors.MistEmissor;
 import com.art5019.art5019s_injustice.powers.Power;
 import com.art5019.art5019s_injustice.powers.power_types.*;
 import com.art5019.art5019s_injustice.powers.power_types.abstractions.MultiPower;
@@ -54,7 +55,9 @@ public class Storm extends Superpower {
                 4);
         Power revokeMist = new Power(null,
                 null,
-                new RevokeMist(300, 32),
+                new MultiPower("revoke_mist",
+                        new RevokeMist(300, 32),
+                        new RevokeEmissorIfAffecting(MistEmissor.class)),
                 null,
                 null,
                 1200,

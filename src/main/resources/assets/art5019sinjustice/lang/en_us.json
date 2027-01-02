@@ -40,6 +40,8 @@
   "art5019sinjustice.power.scientific.wolverine": "Beta-Level Mutant with identified wolverine-like genes.",
 
   "art5019sinjustice.dialog.storm.weather_sensing.rain": "It started raining...",
+  "art5019sinjustice.dialog.storm.weather_sensing.rain_2": "It will last for %1$sm:%2$ss",
+  "art5019sinjustice.dialog.storm.weather_sensing.thunder": "It started thundering...",
   "art5019sinjustice.dialog.storm.weather_sensing.clear": "It stopped raining...",
   "art5019sinjustice.dialog.storm.weather_sensing.acid_rain": "An acid rain cloud formed at %1$s %2$s %3$s",
   "art5019sinjustice.dialog.storm.weather_sensing.forest_fire": "A forest fire might be occurring at %1$s %2$s %3$s",
@@ -73,6 +75,7 @@
   "art5019sinjustice.powertype.revoke_cold_zone.name" : "Revoke Cold Zone",
   "art5019sinjustice.powertype.devolve_weather.name" : "Devolve Weather",
   "art5019sinjustice.powertype.wind_charge_barrage.name" : "Wind Charge Barrage",
+  "art5019sinjustice.powertype.revoke_multi_vortex.name" : "Revoke any Vortex",
 
   "art5019sinjustice.superpower.storm.power.super_charge_barrage" : "Wind Charge Wave",
   "art5019sinjustice.superpower.storm.power.summon_strong_lightning" : "Summon Stronger Lightning",

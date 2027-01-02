@@ -37,7 +37,6 @@ public class AvoidBlockPosGoal extends Goal {
         if(Math.sqrt(this.mob.blockPosition().distSqr(toAvoid)) < safeDist) {
             Vec3 pos = DefaultRandomPos.getPosAway(this.mob, 30, 10, Vec3.atLowerCornerOf(this.toAvoid));
             if (pos == null) {
-                System.out.println("bateu na trave");
                 return false;
             } else {
                 this.path = this.pathNav.createPath(pos.x, pos.y, pos.z, 0);

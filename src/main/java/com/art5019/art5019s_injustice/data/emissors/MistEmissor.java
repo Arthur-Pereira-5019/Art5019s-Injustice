@@ -1,5 +1,6 @@
 package com.art5019.art5019s_injustice.data.emissors;
 
+import com.art5019.art5019s_injustice.data.RangedEmissor;
 import com.art5019.art5019s_injustice.data.emissors.event.EmissorSelfRemovedEvent;
 import com.art5019.art5019s_injustice.helper.GeoHelper;
 import com.art5019.art5019s_injustice.helper.MathHelper;
@@ -26,7 +27,7 @@ import java.util.UUID;
 import static com.art5019.art5019s_injustice.effects.Effects.MIST_EFFECT;
 import static net.minecraft.core.particles.ParticleTypes.CLOUD;
 
-public class MistEmissor extends WeatherEmissor implements Mergeable{
+public class MistEmissor extends WeatherEmissor implements Mergeable, RangedEmissor {
     private int mistRange;
     private final boolean visualEmissor;
     public static final MapCodec<MistEmissor> MIST = RecordCodecBuilder.mapCodec(instance ->
@@ -136,4 +137,8 @@ public class MistEmissor extends WeatherEmissor implements Mergeable{
         return 40;
     }
 
+    @Override
+    public int getRadius() {
+        return mistRange;
+    }
 }

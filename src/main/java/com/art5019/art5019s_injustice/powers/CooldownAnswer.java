@@ -7,6 +7,9 @@ public final class CooldownAnswer {
     private CooldownType cooldownType;
     private boolean activate = false;
 
+    public static final CooldownAnswer ZERO = new CooldownAnswer(0,CooldownType.USE_THIS);
+    public static final CooldownAnswer WRAPPER = new CooldownAnswer(0,CooldownType.USE_WRAPPER);
+
     public CooldownAnswer(int cooldown, CooldownType cooldownType) {
         this.cooldown = cooldown;
         this.cooldownType = cooldownType;
@@ -17,6 +20,8 @@ public final class CooldownAnswer {
         this.cooldownType = cooldownType;
         this.activate = activate;
     }
+
+
 
     public int cooldown() {
         return cooldown;
